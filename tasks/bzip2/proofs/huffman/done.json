@@ -1,0 +1,33 @@
+{
+  "at": 1796159509.0259404,
+  "lock_tip": "e1e977a9f15dfa1a2d58eca0c9c83e9fd2eee4fd",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-01T21:11:21Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "3c0823aec2f456527c247a32c59e559bb6275ed3",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/proofs/huffman/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "3c0823aec2f456527c247a32c59e559bb6275ed3",
+      "number": 27,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "3b79d80bc5e1eb6d",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/27"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/proofs/huffman",
+    "v": 1
+  },
+  "task": "bzip2/proofs/huffman"
+}
