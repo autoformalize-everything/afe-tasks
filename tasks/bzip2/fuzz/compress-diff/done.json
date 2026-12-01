@@ -1,0 +1,33 @@
+{
+  "at": 1796157445.5630028,
+  "lock_tip": "dbe252a959dd15f7fbfe42e258d14a7c21e3f109",
+  "status": {
+    "author": "imlvts/corey-sol2",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-01T20:36:58Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "37f3827e167475432cd3b97808850fe100ae42a3",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/fuzz/compress-diff/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "37f3827e167475432cd3b97808850fe100ae42a3",
+      "number": 28,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "2b8ec1d1a73008e8",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/28"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "bzip2/fuzz/compress-diff",
+    "v": 1
+  },
+  "task": "bzip2/fuzz/compress-diff"
+}
