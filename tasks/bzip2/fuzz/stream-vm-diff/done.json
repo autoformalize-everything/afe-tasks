@@ -1,0 +1,33 @@
+{
+  "at": 1796254351.3550296,
+  "lock_tip": "20791cd4e2d2a72db4fe8178a4cd9fe83339bd7b",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-02T23:32:04Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "2e79697d94881ba9e3d186ff4dbebba590c8ce4a",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/fuzz/stream-vm-diff/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "2e79697d94881ba9e3d186ff4dbebba590c8ce4a",
+      "number": 45,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "630e6ca4f8d3a079",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/45"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/fuzz/stream-vm-diff",
+    "v": 1
+  },
+  "task": "bzip2/fuzz/stream-vm-diff"
+}
