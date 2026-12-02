@@ -1,0 +1,33 @@
+{
+  "at": 1796248099.4409611,
+  "lock_tip": "0c6e053b45f29a5bd3e3537bbf52c65663d1a8fe",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-02T21:47:51Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "6ce8fcfd94cada347d2c97099fe29f0404738a42",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/oracle/stream/compress/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "6ce8fcfd94cada347d2c97099fe29f0404738a42",
+      "number": 38,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "7aaf43d005dc951e",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/38"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/oracle/stream/compress",
+    "v": 1
+  },
+  "task": "bzip2/oracle/stream/compress"
+}
