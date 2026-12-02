@@ -1,0 +1,34 @@
+{
+  "at": 1796170840.8162906,
+  "lock_tip": "b64e2133502acbe16a30f56088b24198223a018a",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 13,
+    "failed_at": "2026-12-01T22:29:58Z",
+    "last": {
+      "at": "2026-12-02T00:20:14Z",
+      "by": "admin",
+      "epoch": 13,
+      "merged_sha": "96e298419b19f054189a7084be9cc1084e7e491a",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/proofs/bwt/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "96e298419b19f054189a7084be9cc1084e7e491a",
+      "number": 25,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "188dbc05b37ff567",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/25"
+    },
+    "rounds": 0,
+    "strikes": 3,
+    "task": "bzip2/proofs/bwt",
+    "v": 1
+  },
+  "task": "bzip2/proofs/bwt"
+}
