@@ -1,0 +1,6 @@
+priority = 60
+paths = ["projects/bzip2/spec/Bzip2/Spec/Format.lean", "projects/bzip2/spec/Bzip2/Spec/Format/*", "projects/bzip2/proofs/Bzip2/Proofs/Compress.lean", "projects/bzip2/proofs/Bzip2/Proofs/Compress/*", "projects/bzip2/proofs/Bzip2/Proofs/Decompress.lean", "projects/bzip2/proofs/Bzip2/Proofs/Decompress/*", "projects/bzip2/tests/Bzip2/Test/Quirks*.lean"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && for t in spec/quirks spec/format proofs/compress proofs/decompress; do projects/bzip2/tools/check-task.sh $t || exit 1; done"]
+
+[agent.work]
+effort = "max"

@@ -1,0 +1,4 @@
+priority = 50
+deps = ["bzip2/spec/quirks"]
+paths = ["projects/bzip2/proofs/Bzip2/Proofs/Quirks.lean", "projects/bzip2/proofs/Bzip2/Proofs/Quirks/*"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/quirks"]
