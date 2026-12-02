@@ -7,8 +7,11 @@ under the names `Bzip2.Proofs.StreamInvariance` must give them:
 
 - `decompress_chunks`: any run of `BZ2_bzDecompress` calls that reaches `BZ_STREAM_END` has
   reported `decompressStream`'s output and consumed its count;
-- `decompress_small_agrees`: small and fast mode answer every call alike unless the data is
-  corrupt;
+- `decompress_small_agrees`: small and fast mode answer every call alike as long as neither
+  reports `BZ_DATA_ERROR`. On a block whose last run is cut off, fast mode reports the error
+  as soon as it writes the run's last byte (`bzlib.c:621-634`), and small mode, if that byte
+  fills the buffer, only in a later call (`bzlib.c:764-780`), so a hypothesis on one run
+  alone is not enough (`docs/surface-area.md` §2.2);
 - `compress_roundtrip`: a compressed stream that reaches `BZ_STREAM_END`, after any calls,
   decompresses to the bytes it consumed;
 - `compress_run_chunks`: with `BZ_RUN` calls, then `BZ_FINISH` with no input left to give, and

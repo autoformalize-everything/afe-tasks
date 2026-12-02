@@ -21,6 +21,10 @@ that count belongs to the lane: it carries across `c_end`/`d_end` and the next I
 seed's trace depends on it), so do not reset it there; `skip:after-error` follows
 `Status.stopsDecompress`, not `Status.isError`.
 
+An earlier attempt stopped because `checks/oracle/stream-vm.lean` did not parse (doc comments
+before `#guard`). afe-oss #44 fixed the check, so the check is now as described. If you continue
+that attempt's pull request (#42), rebase it on master first.
+
 ## Done when
 
 - `projects/bzip2/tools/check-task.sh oracle/stream-vm` passes: seven seeds' traces, generated
