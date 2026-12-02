@@ -1,0 +1,33 @@
+{
+  "at": 1796250362.0723984,
+  "lock_tip": "ccaf1d1bafc9005ee803835cef5818ece4cb991b",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-02T22:25:31Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "d6eb0890e6e8e1d6bfd07e899d2e08e116a0b40a",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/proofs/compress-strict/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "d6eb0890e6e8e1d6bfd07e899d2e08e116a0b40a",
+      "number": 43,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "eba0cbe14e2c8478",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/43"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/proofs/compress-strict",
+    "v": 1
+  },
+  "task": "bzip2/proofs/compress-strict"
+}
