@@ -1,0 +1,4 @@
+priority = 60
+deps = ["bzip2/oracle/stream-vm"]
+paths = ["projects/bzip2/fuzz/*", "projects/bzip2/lakefile.toml"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && python3 projects/bzip2/tools/check_fuzz.py --build && projects/bzip2/fuzz/run.sh stream_vm 60 -runs=0"]

@@ -1,0 +1,7 @@
+priority = 50
+deps = ["bzip2/oracle/stream/decompress", "bzip2/oracle/stream/compress", "bzip2/proofs/decompress", "bzip2/proofs/compress"]
+paths = ["projects/bzip2/proofs/Bzip2/Proofs/StreamInvariance.lean", "projects/bzip2/proofs/Bzip2/Proofs/StreamInvariance/*"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/stream-invariance"]
+
+[agent.work]
+effort = "max"

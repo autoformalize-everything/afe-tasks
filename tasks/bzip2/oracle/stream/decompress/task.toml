@@ -1,0 +1,6 @@
+priority = 70
+paths = ["projects/bzip2/oracle/Bzip2/Oracle/Stream/Decompress.lean", "projects/bzip2/oracle/Bzip2/Oracle/Stream/Decompress/*", "projects/bzip2/tests/Bzip2/Test/StreamDecompress*.lean"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh oracle/stream/decompress"]
+
+[agent.work]
+effort = "max"

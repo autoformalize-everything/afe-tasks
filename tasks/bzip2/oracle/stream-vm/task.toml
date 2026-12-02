@@ -1,0 +1,4 @@
+priority = 65
+deps = ["bzip2/oracle/stream/decompress", "bzip2/oracle/stream/compress"]
+paths = ["projects/bzip2/oracle/Bzip2/Oracle/StreamVM.lean", "projects/bzip2/oracle/Bzip2/Oracle/StreamVM/*", "projects/bzip2/tests/Bzip2/Test/StreamVM*.lean"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh oracle/stream-vm"]
