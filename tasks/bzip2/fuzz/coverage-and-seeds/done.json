@@ -1,0 +1,33 @@
+{
+  "at": 1796317004.3810852,
+  "lock_tip": "6a705b50ca3bb87783eb73de29c76abdcea27663",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-03T16:56:15Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "88fe1aee620140002cd024d54903e78060c0ce4b",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/fuzz/coverage-and-seeds/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "88fe1aee620140002cd024d54903e78060c0ce4b",
+      "number": 51,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "f59412f4a4f8a725",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/51"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/fuzz/coverage-and-seeds",
+    "v": 1
+  },
+  "task": "bzip2/fuzz/coverage-and-seeds"
+}
