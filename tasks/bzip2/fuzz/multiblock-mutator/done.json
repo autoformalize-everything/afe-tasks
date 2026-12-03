@@ -1,0 +1,33 @@
+{
+  "at": 1796319076.526826,
+  "lock_tip": "0607bfa53643af03149a04e0f5f0e3abf23dc335",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-03T17:30:45Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "fe8fc2c9e7d8a660d240e312f9c8a374b3b470a2",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/fuzz/multiblock-mutator/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "fe8fc2c9e7d8a660d240e312f9c8a374b3b470a2",
+      "number": 53,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "0c05e4f8c66cd787",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/53"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "bzip2/fuzz/multiblock-mutator",
+    "v": 1
+  },
+  "task": "bzip2/fuzz/multiblock-mutator"
+}
