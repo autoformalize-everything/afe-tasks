@@ -1,0 +1,33 @@
+{
+  "at": 1796316916.8920317,
+  "lock_tip": "a3a3ab2709270c164feaec735f15726be656b31f",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-03T16:54:48Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "8773f0b06a80f7dd86df851e3ad8635087a2edac",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/fuzz/unit-bwt/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "8773f0b06a80f7dd86df851e3ad8635087a2edac",
+      "number": 50,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "b2f0f72a06b64d05",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/50"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/fuzz/unit-bwt",
+    "v": 1
+  },
+  "task": "bzip2/fuzz/unit-bwt"
+}
