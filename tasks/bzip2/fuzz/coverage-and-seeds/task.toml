@@ -1,0 +1,5 @@
+priority = 50
+deps = []
+paths = ["projects/bzip2/fuzz/coverage.sh", "projects/bzip2/fuzz/corpus/bzip2-tests/*",
+         "projects/bzip2/fuzz/run.sh", "projects/bzip2/fuzz/README.md"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && python3 projects/bzip2/tools/check_fuzz.py --build && sh projects/bzip2/fuzz/coverage.sh decompress && projects/bzip2/fuzz/run.sh decompress 60 -runs=0"]

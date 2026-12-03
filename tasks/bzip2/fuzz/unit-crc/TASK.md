@@ -9,7 +9,7 @@ with `Bzip2.Oracle.Crc`, called directly, with no block or stream around it.
   macros `BZ_UPDATE_CRC` over the input's bytes and then `BZ_FINALISE_CRC`
   (`bzlib_private.h:157-172`) give what `Crc.update` and `Crc.finalise` give, for any slice
   (`Crc.update`'s `start` and `stop`).
-- Combining: the combined CRC step of the compressor (`compress.c:607-608`) equals
+- Combining: the combined CRC step of the compressor (`compress.c:606-607`) equals
   `Crc.combine`, from any two values.
 
 Read "Unit harnesses" in `projects/bzip2/fuzz/README.md` and follow the reference harness,
