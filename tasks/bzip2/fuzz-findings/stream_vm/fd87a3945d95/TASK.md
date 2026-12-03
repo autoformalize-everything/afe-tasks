@@ -90,3 +90,15 @@ is wrong, that is an upstream bug (below).
 
 The fuzz runner reruns this input on `master` after every round and cancels this task if the
 input stops failing there (fixed by another change).
+
+## Widened after the first attempt
+
+Epoch 1 classified this `harness_bug` (task.json has its report). The libbz2 fast decoder
+reports the truncated final run (`bzlib.c:633-634`) on the call that writes its last byte; the
+small decoder checks `avail_out` first (`bzlib.c:715`, `764`) and reports it one call later. The
+oracle's trace already matches C. The paths now include `projects/bzip2/fuzz/stream_vm.c` and
+`projects/bzip2/fuzz/VM_FORMAT.md`: check that diagnosis yourself, then let `op_d_step` accept
+`BZ_DATA_ERROR` (fast) against `BZ_OK` (small) on such a call, while consumed input stays equal,
+`out[0] <= out[1]` and the output bytes agree; document it in VM_FORMAT.md's lockstep and
+`quirk:unreported-output` rows; and add this input as a `#guard` in
+`tests/Bzip2/Test/StreamVMTrace.lean`. `input.bin` is now beside this file.

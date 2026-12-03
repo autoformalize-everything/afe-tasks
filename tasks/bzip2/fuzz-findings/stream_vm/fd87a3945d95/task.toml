@@ -1,3 +1,4 @@
 # Filed by the fuzz runner (campaign bzip2/stream_vm).
 priority = 65
-paths = ["projects/bzip2/oracle/Bzip2/Oracle/*", "projects/bzip2/tests/Bzip2/Test/*", "projects/bzip2/docs/upstream-bugs/fd87a3945d95.md"]
+paths = ["projects/bzip2/oracle/Bzip2/Oracle/*", "projects/bzip2/tests/Bzip2/Test/*", "projects/bzip2/docs/upstream-bugs/fd87a3945d95.md",
+         "projects/bzip2/fuzz/stream_vm.c", "projects/bzip2/fuzz/VM_FORMAT.md"]
