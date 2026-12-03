@@ -1,0 +1,4 @@
+priority = 50
+deps = []
+paths = ["projects/bzip2/fuzz/unit/mtf_diff.c", "projects/bzip2/fuzz/ffi/Bzip2/Ffi/Unit/Mtf.lean", "projects/bzip2/fuzz/corpus/mtf-seed/*"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && python3 projects/bzip2/tools/check_fuzz.py --build && projects/bzip2/fuzz/run.sh mtf 60 -runs=0"]

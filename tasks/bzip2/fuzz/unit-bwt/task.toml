@@ -1,0 +1,4 @@
+priority = 55
+deps = []
+paths = ["projects/bzip2/fuzz/unit/bwt_diff.c", "projects/bzip2/fuzz/ffi/Bzip2/Ffi/Unit/Bwt.lean", "projects/bzip2/fuzz/corpus/bwt-seed/*"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && python3 projects/bzip2/tools/check_fuzz.py --build && projects/bzip2/fuzz/run.sh bwt 60 -runs=0"]

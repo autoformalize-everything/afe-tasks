@@ -31,3 +31,47 @@ faithful to libbz2 even where libbz2 is wrong; that case is also an upstream bug
 
 # A "compress" campaign joins when bzip2/fuzz/compress-diff is done (its harness prints AFE-FUZZ
 # lines too): the same shape, target "projects/bzip2/fuzz/build/compress_diff".
+
+[[campaign]]
+name = "stream_vm"
+build = ["sh", "projects/bzip2/fuzz/build.sh"]
+target = "projects/bzip2/fuzz/build/stream_vm"
+seeds = ["projects/bzip2/fuzz/corpus/stream_vm-seed"]
+flags = ["-timeout=60"]
+every = "1h"
+minutes = 10
+jobs = 8
+max_open = 2
+priority = 65
+paths = ["projects/bzip2/oracle/Bzip2/Oracle/*", "projects/bzip2/tests/Bzip2/Test/*"]
+upstream_bugs = "projects/bzip2/docs/upstream-bugs"
+fix = """
+The stream VM (projects/bzip2/fuzz/stream_vm.c, VM_FORMAT.md) found a program on which libbz2's
+streaming API and the oracle's trace of it (Bzip2.Oracle.StreamVM.trace) differ, or on which libbz2
+fails its own checks. Rerun input.bin with AFE_VM_TRACE=1 to see both traces. libbz2
+(projects/bzip2/upstream) is the reference: read the lines that decide the differing step and cite
+them. Fix the oracle (the VM model or the stream oracle it calls) so it agrees, and add the program
+as a #guard on Bzip2.Oracle.StreamVM.trace in tests/Bzip2/Test/StreamVMTrace.lean. If libbz2 alone
+is wrong, that is an upstream bug (below)."""
+
+[[campaign]]
+name = "huffman"
+build = ["sh", "projects/bzip2/fuzz/build.sh"]
+target = "projects/bzip2/fuzz/build/huffman_diff"
+flags = ["-timeout=60", "-max_len=800"]
+every = "2h"
+minutes = 10
+jobs = 4
+max_open = 2
+priority = 65
+paths = ["projects/bzip2/oracle/Bzip2/Oracle/Compress/Huffman.lean",
+         "projects/bzip2/oracle/Bzip2/Oracle/Decompress/Huffman.lean",
+         "projects/bzip2/tests/Bzip2/Test/*"]
+upstream_bugs = "projects/bzip2/docs/upstream-bugs"
+fix = """
+The unit harness projects/bzip2/fuzz/unit/huffman_diff.c (its header gives the input layout) found
+code lengths or tables on which libbz2's Huffman functions (huffman.c) and the oracle's differ. libbz2
+(projects/bzip2/upstream) is the reference: read the lines that decide this input and cite them. Fix
+the oracle function so it agrees, and add the case as a #guard in
+tests/Bzip2/Test/CompressHuffman.lean or DecompressHuffman.lean. If libbz2 alone is wrong, that is an
+upstream bug (below)."""
