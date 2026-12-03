@@ -1,0 +1,34 @@
+{
+  "at": 1796280798.2785347,
+  "lock_tip": "8d8b488d9e6947a069b1cddf381e59e8a10cc714",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 9,
+    "failed_at": "2026-12-03T02:21:43Z",
+    "last": {
+      "at": "2026-12-03T06:52:52Z",
+      "by": "admin",
+      "epoch": 9,
+      "merged_sha": "e2a4dd1084c02ae293d2c4b55e4932816936ff48",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/proofs/stream-invariance/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "e2a4dd1084c02ae293d2c4b55e4932816936ff48",
+      "number": 46,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "575d9bf8a89f396a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/46"
+    },
+    "rounds": 0,
+    "strikes": 5,
+    "task": "bzip2/proofs/stream-invariance",
+    "v": 1
+  },
+  "task": "bzip2/proofs/stream-invariance"
+}
