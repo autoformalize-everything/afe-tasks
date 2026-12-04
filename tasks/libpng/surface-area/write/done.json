@@ -1,0 +1,34 @@
+{
+  "at": 1796356536.9423716,
+  "lock_tip": "32dffc1b193baa9f350b6166994d7cbf010f9d36",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 5,
+    "failed_at": "2026-12-04T03:01:45Z",
+    "last": {
+      "at": "2026-12-04T03:54:58Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "b4bccf4f074e7e92bf4c47804d78445520c8c464",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/surface-area/write/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "b4bccf4f074e7e92bf4c47804d78445520c8c464",
+      "number": 60,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "50a400fad47840a7",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/60"
+    },
+    "rounds": 1,
+    "strikes": 1,
+    "task": "libpng/surface-area/write",
+    "v": 1
+  },
+  "task": "libpng/surface-area/write"
+}
