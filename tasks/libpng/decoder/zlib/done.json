@@ -1,0 +1,33 @@
+{
+  "at": 1796421204.0954823,
+  "lock_tip": "2e05a19664b1399665ee7394d864205ad1c7a604",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-04T21:52:42Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "ae1b78691f76d8b67b6188b5e50f79fdedea8a17",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/decoder/zlib/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "ae1b78691f76d8b67b6188b5e50f79fdedea8a17",
+      "number": 95,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "839009667953bdba",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/95"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/decoder/zlib",
+    "v": 1
+  },
+  "task": "libpng/decoder/zlib"
+}
