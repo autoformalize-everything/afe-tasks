@@ -1,0 +1,4 @@
+kinds = ["work", "review"]
+priority = 11
+paths = ["projects/libpng/docs/surface-area/read.md"]
+verify = ["sh", "-c", "cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py read --only-docs"]

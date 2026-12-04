@@ -1,0 +1,10 @@
+priority = 8
+deps = ["libpng/surface-area/read", "libpng/surface-area/write", "libpng/surface-area/core",
+        "libpng/surface-area/types", "libpng/surface-area/format"]
+paths = ["projects/libpng/plan/*", "projects/libpng/checks/*", "projects/libpng/docs/PLAN.md"]
+verify = ["sh", "-c", "cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_plan.py --only-plan"]
+# the plan writes the task tree: a person reviews and merges it (afe-fleet PR #7)
+merge = "human"
+
+[agent]
+effort = "max"

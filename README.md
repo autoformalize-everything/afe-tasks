@@ -26,3 +26,5 @@ PRs to the project's repository, e.g. [afe-oss](https://github.com/autoformalize
 |---|---|---|
 | [`bzip2/surface-area`](tasks/bzip2/surface-area/TASK.md) | bzip2 | Document everything outside code can touch in bzip2 |
 | [`bzip2/{spec,oracle,proofs,fuzz,tests}/…`](tasks/bzip2/README.md) (29) | bzip2 | Lean formalization: spec, executable oracle, proofs, differential fuzzer |
+| [`libpng/surface-area/{read,write,core,types,format}`](tasks/libpng/surface-area/) | libpng | Document libpng 1.6.59's surface and the PNG format as it reads it |
+| [`libpng/plan`](tasks/libpng/plan/TASK.md) | libpng | Propose the task tree: spec, decoder, libpng's mirror, proofs, fuzzers (merged by a person) |
