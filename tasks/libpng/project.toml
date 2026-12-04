@@ -1,0 +1,48 @@
+# libpng, vendored in afe-oss under projects/libpng/upstream (see projects/libpng/README.md there)
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+# built from afe-oss images/libpng-lean; not yet in a registry. Lean (with Mathlib's build), clang
+# with libFuzzer, CMake, zlib and a C toolchain; for afe-fleet's container runtime.
+image = "afe-libpng-lean:dev"
+# what the Lean formalization tasks must leave passing; a task's own verify replaces it
+verify = ["sh", "projects/libpng/tools/verify.sh"]
+# before the agent, where its tools run: link the image's prebuilt Lake packages (Mathlib
+# included) instead of cloning and unpacking ~7 GB per attempt
+prepare = ["sh", "projects/libpng/tools/use-image-packages.sh"]
+
+prompt = """
+This repository holds several projects. This task is about libpng: everything is under
+projects/libpng/. projects/libpng/upstream/ is the vendored libpng 1.6.59 and
+projects/libpng/standard/ the vendored PNG standard (W3C Third Edition); neither may be
+modified, and neither may projects/libpng/tools/ or projects/libpng/checks/. Write only where
+the task says.
+
+The formalization has three layers: Png.Spec (the PNG standard in Lean, with libpng's
+departures from it as Png.Spec.Quirks), Png.Decoder (a decoder written from the standard and
+proven to meet the spec) and Png.Oracle (libpng's C mirrored in Lean). Read "The Lean
+formalization" in projects/libpng/README.md and projects/libpng/STYLE.md before anything else,
+and hold your change to them. The standard decides what a PNG means: cite
+`png-3.md §N` after reading the section. The C sources in upstream/ decide what libpng does: cite
+them as `file.c:LINE` after reading the lines. projects/libpng/tools/verify.sh runs in named
+stages and you can rerun one (`verify.sh build style`); lean and lake are on the PATH. Report
+anything outside your task's scope under followups instead of doing it.
+"""
+
+review_prompt = """
+Check the change against its task, against the PNG standard as projects/libpng/standard/png-3.md
+states it, and against libpng's behaviour as the source in projects/libpng/upstream/ defines it,
+not against your memory of either: spot-check at least five non-obvious claims or behaviours
+(chunk ordering rules, error cases, limits, bit layouts, which reader does what) by reading the
+cited section or lines, or running the code.
+
+For the Lean formalization, the rules are projects/libpng/STYLE.md and the task; hold the change
+to those and to nothing else. Run `projects/libpng/tools/verify.sh` yourself (lean and lake are
+on the PATH) and, when the task names one, its `tools/check-task.sh` check; a failing stage is a
+reason for changes, and so is a wrong, missing or unread citation, a claim that does not match
+the standard or the C code, or a file changed outside the task's "Files". Matters of taste that
+STYLE.md does not settle are not.
+"""
+
+# Default effort for this project's attempts and reviews; proof tasks raise it in their task.toml.
+[agent]
+effort = "high"
