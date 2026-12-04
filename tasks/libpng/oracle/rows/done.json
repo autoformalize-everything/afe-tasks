@@ -1,0 +1,33 @@
+{
+  "at": 1796417731.6278427,
+  "lock_tip": "46415857a04b3bc5ddd4274011175c3aa73a86e3",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-04T20:55:00Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "c436dde4db92975c174a6bd2c2f7802d05f733b1",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/oracle/rows/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "c436dde4db92975c174a6bd2c2f7802d05f733b1",
+      "number": 84,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "25e12b3ac85fb13c",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/84"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/oracle/rows",
+    "v": 1
+  },
+  "task": "libpng/oracle/rows"
+}
