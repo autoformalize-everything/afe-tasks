@@ -1,0 +1,33 @@
+{
+  "at": 1796419587.4443371,
+  "lock_tip": "71aeab3383734881a7f11231bd3b993e6816066d",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 5,
+    "last": {
+      "at": "2026-12-04T21:25:54Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "c0656e82c29b73cc09e77bd57e4d0cb08ba0c6d4",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/spec/quirks/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "c0656e82c29b73cc09e77bd57e4d0cb08ba0c6d4",
+      "number": 79,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "490dd7da3637efb5",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/79"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/spec/quirks",
+    "v": 1
+  },
+  "task": "libpng/spec/quirks"
+}
