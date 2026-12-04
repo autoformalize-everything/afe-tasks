@@ -1,0 +1,33 @@
+{
+  "at": 1796419136.0673637,
+  "lock_tip": "e321ea4b1a246334db165ae2341061923be8094c",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-04T21:18:24Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "e7b82abb2cf6bb2e41c9693ba7113da7e3e24e9b",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/oracle/idat/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "e7b82abb2cf6bb2e41c9693ba7113da7e3e24e9b",
+      "number": 86,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "ddbb87d4dfba15c5",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/86"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/oracle/idat",
+    "v": 1
+  },
+  "task": "libpng/oracle/idat"
+}
