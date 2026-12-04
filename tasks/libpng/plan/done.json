@@ -1,0 +1,33 @@
+{
+  "at": 1796399290.2903628,
+  "lock_tip": "a137e2fd3e1bf66659097aff41ed4f506b87fa1f",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 278,
+    "last": {
+      "at": "2026-12-04T15:47:44Z",
+      "by": "admin",
+      "epoch": 278,
+      "merged_sha": "0bd1903739636f05534f6f1a0dba44b5bde380e7",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/plan/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "2abfb7aece7caaf8482f7b1dba6816d83e487882",
+      "number": 61,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "2d264dd9c401bf9a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/61"
+    },
+    "rounds": 3,
+    "strikes": 0,
+    "task": "libpng/plan",
+    "v": 1
+  },
+  "task": "libpng/plan"
+}
