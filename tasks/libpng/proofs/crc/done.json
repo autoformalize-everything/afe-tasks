@@ -1,0 +1,33 @@
+{
+  "at": 1796417220.5907583,
+  "lock_tip": "7396a9dd8ecb46bf4d15c68981715130eb7bc0c6",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-04T20:46:32Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "b3e28daddd9b45dbf3fef661d5077b4970f444b9",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/crc/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "b3e28daddd9b45dbf3fef661d5077b4970f444b9",
+      "number": 82,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "dd804f057dad9e3c",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/82"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/proofs/crc",
+    "v": 1
+  },
+  "task": "libpng/proofs/crc"
+}
