@@ -1,0 +1,33 @@
+{
+  "at": 1796402574.0675843,
+  "lock_tip": "3e85b302b10ce63995d76b9e1f60d9d16a07547e",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-04T16:42:12Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "dbb6fd9a8243e8a19e64107f6ee5093fac8a1f10",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/oracle/interlace/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "dbb6fd9a8243e8a19e64107f6ee5093fac8a1f10",
+      "number": 77,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "aaf85bae9a990a0d",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/77"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/oracle/interlace",
+    "v": 1
+  },
+  "task": "libpng/oracle/interlace"
+}
