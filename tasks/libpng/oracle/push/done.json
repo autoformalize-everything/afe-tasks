@@ -1,0 +1,33 @@
+{
+  "at": 1796419805.8455076,
+  "lock_tip": "cbdd7e911c90ddd4c4c20917ebf60321cb2762a3",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-04T21:29:31Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "548e5c03685df559f28ad9719a69977ad54c0d1f",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/oracle/push/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "548e5c03685df559f28ad9719a69977ad54c0d1f",
+      "number": 88,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "9a0966ea54d8bab5",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/88"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/oracle/push",
+    "v": 1
+  },
+  "task": "libpng/oracle/push"
+}
