@@ -1,0 +1,33 @@
+{
+  "at": 1796420338.6918862,
+  "lock_tip": "798c9f493f75f789144560cc5f538aa8a7bf454c",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-04T21:38:22Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "05e279add40986ff03cc41e6974c3712e993f490",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/spec/chunk/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "05e279add40986ff03cc41e6974c3712e993f490",
+      "number": 90,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "8dd1960de5211c13",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/90"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/spec/chunk",
+    "v": 1
+  },
+  "task": "libpng/spec/chunk"
+}
