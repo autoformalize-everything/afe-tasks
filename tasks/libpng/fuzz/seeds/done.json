@@ -1,0 +1,33 @@
+{
+  "at": 1796402222.0238934,
+  "lock_tip": "eacc0ee4d745425eacee47645f7498e7a90a9ddb",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-04T16:36:17Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "955a653b4b64d2965dee3802560e92557b20b7e4",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/seeds/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "955a653b4b64d2965dee3802560e92557b20b7e4",
+      "number": 73,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "4f19a8f49829c825",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/73"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/fuzz/seeds",
+    "v": 1
+  },
+  "task": "libpng/fuzz/seeds"
+}
