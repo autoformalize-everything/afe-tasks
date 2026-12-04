@@ -1,0 +1,33 @@
+{
+  "at": 1796416962.5077927,
+  "lock_tip": "2d4bf3dc9d97f9e0a94039f7c18d1b117afd179d",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-04T20:42:15Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "4896ec42b2cfb703a4c2c20dd6c64fdbae480f58",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/oracle/plte-trns/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "4896ec42b2cfb703a4c2c20dd6c64fdbae480f58",
+      "number": 81,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "efba2a5d4c53c6a6",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/81"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/oracle/plte-trns",
+    "v": 1
+  },
+  "task": "libpng/oracle/plte-trns"
+}
