@@ -1,0 +1,33 @@
+{
+  "at": 1796420791.036529,
+  "lock_tip": "f17765b46e5e90b8300838a20c402b5f841de523",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-04T21:45:45Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "a0eb878790ee00db6fd73e9b698c40532abd1023",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/decoder/chunk/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "a0eb878790ee00db6fd73e9b698c40532abd1023",
+      "number": 93,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "8f22f359ceeabf88",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/93"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/decoder/chunk",
+    "v": 1
+  },
+  "task": "libpng/decoder/chunk"
+}
