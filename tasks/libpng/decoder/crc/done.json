@@ -1,0 +1,33 @@
+{
+  "at": 1796401260.6741557,
+  "lock_tip": "e8ee695ebe3ef1bf3bec1d9e1e12fa5bad2a7b74",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-04T16:20:21Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "cbef2b1a1cf5d819985b8ed4158805ab03e7dba6",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/decoder/crc/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "cbef2b1a1cf5d819985b8ed4158805ab03e7dba6",
+      "number": 69,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "ea2d122b85dec70d",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/69"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/decoder/crc",
+    "v": 1
+  },
+  "task": "libpng/decoder/crc"
+}
