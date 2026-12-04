@@ -1,3 +1,5 @@
+# held until afe-oss PR #55 (projects/libpng) is on master: no task has this id; remove the line then
+deps = ["hold/afe-oss-pr-55"]
 kinds = ["work", "review"]
 priority = 9
 paths = ["projects/libpng/docs/surface-area/write.md"]
