@@ -1,0 +1,34 @@
+{
+  "at": 1796356528.8178694,
+  "lock_tip": "67cf438982cbe2652810d9773789ab02b5806f05",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 5,
+    "failed_at": "2026-12-04T03:01:15Z",
+    "last": {
+      "at": "2026-12-04T03:54:53Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "d83e458853a7ec318b95cebe8ce7dffaddbd0867",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/surface-area/types/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "d83e458853a7ec318b95cebe8ce7dffaddbd0867",
+      "number": 59,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "57beff36077fba8f",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/59"
+    },
+    "rounds": 1,
+    "strikes": 1,
+    "task": "libpng/surface-area/types",
+    "v": 1
+  },
+  "task": "libpng/surface-area/types"
+}
