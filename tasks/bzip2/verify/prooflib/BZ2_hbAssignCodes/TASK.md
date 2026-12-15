@@ -10,6 +10,12 @@ L4.
 
 Read `projects/bzip2/trial/CONTRACT.md` (sections 3 to 5 and 8) and `projects/bzip2/prooflib/AGENTS.md` first.
 
+## Note after attempt 1
+
+Attempt 1 (afe-oss #120) reached L4, but its check failed because `scripts/prooflib.py` rejected the
+`terminates` field. afe-oss #122 fixed that check: it now accepts an optional boolean `terminates`.
+This attempt continues from #120 with `master` merged in, so only the check has to be rerun.
+
 ## Done when
 
 - `projects/bzip2/prooflib/check-task.sh BZ2_hbAssignCodes` passes.
