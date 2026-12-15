@@ -1,0 +1,4 @@
+priority = 90
+deps = ["bzip2/verify/leanmlir/BZ2_bz__AssertH__fail"]
+paths = ["projects/bzip2/leanmlir/fn/BZ2_hbMakeCodeLengths/*", "projects/bzip2/leanmlir/results/BZ2_hbMakeCodeLengths.toml"]
+verify = ["sh", "-c", "projects/bzip2/leanmlir/check-task.sh BZ2_hbMakeCodeLengths"]
