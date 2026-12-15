@@ -15,3 +15,16 @@ max_open = 1
 priority = 95
 # a disagreement is fixed in the Rocq copy or the harness; one in the Oracle goes under followups
 paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-BZ2_hbCreateDecodeTables"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "BZ2_hbCreateDecodeTables"]
+target = "projects/bzip2/trial/difffuzz/build/BZ2_hbCreateDecodeTables"
+# an input is at most 1 + 2 + 5 * (258 + 3) bytes (the harness's header)
+flags = ["-timeout=60", "-max_len=1400"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
