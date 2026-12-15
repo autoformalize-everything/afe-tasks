@@ -1,4 +1,4 @@
-priority = 30
+priority = 90
 deps = ["bzip2/verify/leanmlir/BZ2_bzlibVersion"]
 paths = ["projects/bzip2/leanmlir/fn/BZ2_bz__AssertH__fail/*", "projects/bzip2/leanmlir/results/BZ2_bz__AssertH__fail.toml"]
 verify = ["sh", "-c", "projects/bzip2/leanmlir/check-task.sh BZ2_bz__AssertH__fail"]
