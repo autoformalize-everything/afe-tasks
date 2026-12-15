@@ -10,6 +10,13 @@ L4.
 
 Read `projects/bzip2/trial/CONTRACT.md` (sections 3 to 5 and 8) and `projects/bzip2/prooflib/AGENTS.md` first.
 
+## Note after attempt 1
+
+Attempt 1 (afe-oss #123) reached L4 and passed its check, but left `terminates = true` out of the
+results record because `scripts/prooflib.py` rejected the field. afe-oss #122 fixed that check: it now
+accepts an optional boolean `terminates`. This attempt continues from #123 with `master` merged in:
+add the field and rerun the check.
+
 ## Done when
 
 - `projects/bzip2/prooflib/check-task.sh BZ2_hbCreateDecodeTables` passes.
