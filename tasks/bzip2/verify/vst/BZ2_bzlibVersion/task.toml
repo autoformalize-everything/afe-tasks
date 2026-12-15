@@ -1,0 +1,4 @@
+priority = 80
+deps = []
+paths = ["projects/bzip2/vst/fn/BZ2_bzlibVersion/*", "projects/bzip2/vst/results/BZ2_bzlibVersion.toml"]
+verify = ["sh", "-c", "projects/bzip2/vst/check-task.sh BZ2_bzlibVersion"]

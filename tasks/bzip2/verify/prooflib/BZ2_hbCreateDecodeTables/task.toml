@@ -1,0 +1,4 @@
+priority = 90
+deps = []
+paths = ["projects/bzip2/prooflib/fn/BZ2_hbCreateDecodeTables/*", "projects/bzip2/prooflib/results/BZ2_hbCreateDecodeTables.toml"]
+verify = ["sh", "-c", "projects/bzip2/prooflib/check-task.sh BZ2_hbCreateDecodeTables"]

@@ -1,0 +1,4 @@
+priority = 90
+deps = ["bzip2/verify/rocqspec/BZ2_hbCreateDecodeTables"]
+paths = ["projects/bzip2/vst/fn/BZ2_hbCreateDecodeTables/*", "projects/bzip2/vst/results/BZ2_hbCreateDecodeTables.toml"]
+verify = ["sh", "-c", "projects/bzip2/vst/check-task.sh BZ2_hbCreateDecodeTables"]

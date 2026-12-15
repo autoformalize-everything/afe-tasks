@@ -1,0 +1,4 @@
+priority = 90
+deps = []
+paths = ["projects/bzip2/leanmlir/fn/BZ2_hbAssignCodes/*", "projects/bzip2/leanmlir/results/BZ2_hbAssignCodes.toml"]
+verify = ["sh", "-c", "projects/bzip2/leanmlir/check-task.sh BZ2_hbAssignCodes"]

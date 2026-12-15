@@ -1,0 +1,17 @@
+# Rocq-Lean differential fuzzing for the bzip2 verification trial (afe-oss
+# projects/bzip2/trial/difffuzz/README.md, "The fuzz campaign"). One campaign per Rocq copy of an
+# Oracle function, added once its rocqspec task is merged. A copy's L2 counts after 10 million
+# inputs, or 24 hours of fuzzing for the slow ones, without a finding (`afe-fleet fuzz stats`).
+
+[[campaign]]
+name = "difffuzz-BZ2_hbAssignCodes"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "BZ2_hbAssignCodes"]
+target = "projects/bzip2/trial/difffuzz/build/BZ2_hbAssignCodes"
+flags = ["-timeout=60", "-max_len=1400"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+# a disagreement is fixed in the Rocq copy or the harness; one in the Oracle goes under followups
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
