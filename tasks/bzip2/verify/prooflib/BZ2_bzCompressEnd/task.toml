@@ -1,0 +1,4 @@
+priority = 30
+deps = []
+paths = ["projects/bzip2/prooflib/fn/BZ2_bzCompressEnd/*", "projects/bzip2/prooflib/results/BZ2_bzCompressEnd.toml"]
+verify = ["sh", "-c", "projects/bzip2/prooflib/check-task.sh BZ2_bzCompressEnd"]

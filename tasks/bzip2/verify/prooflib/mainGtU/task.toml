@@ -1,0 +1,4 @@
+priority = 60
+deps = []
+paths = ["projects/bzip2/prooflib/fn/mainGtU/*", "projects/bzip2/prooflib/results/mainGtU.toml"]
+verify = ["sh", "-c", "projects/bzip2/prooflib/check-task.sh mainGtU"]

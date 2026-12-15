@@ -1,0 +1,4 @@
+priority = 80
+deps = []
+paths = ["projects/bzip2/leanmlir/fn/bsW/*", "projects/bzip2/leanmlir/results/bsW.toml"]
+verify = ["sh", "-c", "projects/bzip2/leanmlir/check-task.sh bsW"]

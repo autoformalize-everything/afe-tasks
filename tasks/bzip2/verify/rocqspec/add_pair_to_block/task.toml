@@ -1,0 +1,4 @@
+priority = 85
+deps = []
+paths = ["projects/bzip2/rocqspec/theories/AddPairToBlock.v", "projects/bzip2/rocqspec/extraction/AddPairToBlock.v", "projects/bzip2/rocqspec/ocaml/AddPairToBlock.ml", "projects/bzip2/rocqspec/ocaml/AddPairToBlock.mli", "projects/bzip2/trial/difffuzz/add_pair_to_block.c", "projects/bzip2/trial/difffuzz/add_pair_to_block.ml", "projects/bzip2/trial/difffuzz/ffi/Bzip2/DiffFuzz/add_pair_to_block.lean"]
+verify = ["sh", "-c", "sh projects/bzip2/trial/difffuzz/build.sh add_pair_to_block && projects/bzip2/trial/difffuzz/build/add_pair_to_block -max_total_time=120 -timeout=60 -max_len=4096"]

@@ -1,0 +1,4 @@
+priority = 40
+deps = ["bzip2/verify/rocqspec/unRLE_obuf_to_output_FAST"]
+paths = ["projects/bzip2/vst/fn/unRLE_obuf_to_output_FAST/*", "projects/bzip2/vst/results/unRLE_obuf_to_output_FAST.toml"]
+verify = ["sh", "-c", "projects/bzip2/vst/check-task.sh unRLE_obuf_to_output_FAST"]

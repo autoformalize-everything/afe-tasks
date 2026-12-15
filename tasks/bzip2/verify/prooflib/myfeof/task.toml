@@ -1,0 +1,4 @@
+priority = 20
+deps = []
+paths = ["projects/bzip2/prooflib/fn/myfeof/*", "projects/bzip2/prooflib/results/myfeof.toml"]
+verify = ["sh", "-c", "projects/bzip2/prooflib/check-task.sh myfeof"]

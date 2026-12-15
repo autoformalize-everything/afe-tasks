@@ -1,0 +1,4 @@
+priority = 80
+deps = ["bzip2/verify/rocqspec/bsW"]
+paths = ["projects/bzip2/vst/fn/bsW/*", "projects/bzip2/vst/results/bsW.toml"]
+verify = ["sh", "-c", "projects/bzip2/vst/check-task.sh bsW"]

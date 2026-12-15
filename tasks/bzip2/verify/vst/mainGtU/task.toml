@@ -1,0 +1,4 @@
+priority = 60
+deps = ["bzip2/verify/rocqspec/mainGtU"]
+paths = ["projects/bzip2/vst/fn/mainGtU/*", "projects/bzip2/vst/results/mainGtU.toml"]
+verify = ["sh", "-c", "projects/bzip2/vst/check-task.sh mainGtU"]

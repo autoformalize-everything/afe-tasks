@@ -1,0 +1,4 @@
+priority = 45
+deps = []
+paths = ["projects/bzip2/rocqspec/theories/OutputRun.v", "projects/bzip2/rocqspec/extraction/OutputRun.v", "projects/bzip2/rocqspec/ocaml/OutputRun.ml", "projects/bzip2/rocqspec/ocaml/OutputRun.mli", "projects/bzip2/trial/difffuzz/unRLE_obuf_to_output_FAST.c", "projects/bzip2/trial/difffuzz/unRLE_obuf_to_output_FAST.ml", "projects/bzip2/trial/difffuzz/ffi/Bzip2/DiffFuzz/unRLE_obuf_to_output_FAST.lean"]
+verify = ["sh", "-c", "sh projects/bzip2/trial/difffuzz/build.sh unRLE_obuf_to_output_FAST && projects/bzip2/trial/difffuzz/build/unRLE_obuf_to_output_FAST -max_total_time=120 -timeout=60 -max_len=4096"]
