@@ -28,3 +28,17 @@ jobs = 4
 max_open = 1
 priority = 95
 paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-BZ2_hbMakeCodeLengths"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "BZ2_hbMakeCodeLengths"]
+target = "projects/bzip2/trial/difffuzz/build/BZ2_hbMakeCodeLengths"
+# an input is at most 2 + 1 + 4 + 4 * 258 bytes (the harness's header). About 10 inputs/s (the
+# extracted copy indexes unary lists), so this copy's L2 waits for the 24-hour rule, not 10M inputs
+flags = ["-timeout=60", "-max_len=1100"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
