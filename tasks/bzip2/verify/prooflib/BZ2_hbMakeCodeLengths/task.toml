@@ -1,0 +1,4 @@
+priority = 90
+deps = ["bzip2/verify/prooflib/BZ2_bz__AssertH__fail"]
+paths = ["projects/bzip2/prooflib/fn/BZ2_hbMakeCodeLengths/*", "projects/bzip2/prooflib/results/BZ2_hbMakeCodeLengths.toml"]
+verify = ["sh", "-c", "projects/bzip2/prooflib/check-task.sh BZ2_hbMakeCodeLengths"]

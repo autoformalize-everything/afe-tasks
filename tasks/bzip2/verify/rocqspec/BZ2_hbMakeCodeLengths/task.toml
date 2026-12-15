@@ -1,0 +1,4 @@
+priority = 95
+deps = []
+paths = ["projects/bzip2/rocqspec/theories/MakeCodeLengths.v", "projects/bzip2/rocqspec/extraction/MakeCodeLengths.v", "projects/bzip2/rocqspec/ocaml/MakeCodeLengths.ml", "projects/bzip2/rocqspec/ocaml/MakeCodeLengths.mli", "projects/bzip2/trial/difffuzz/BZ2_hbMakeCodeLengths.c", "projects/bzip2/trial/difffuzz/BZ2_hbMakeCodeLengths.ml", "projects/bzip2/trial/difffuzz/ffi/Bzip2/DiffFuzz/BZ2_hbMakeCodeLengths.lean"]
+verify = ["sh", "-c", "sh projects/bzip2/trial/difffuzz/build.sh BZ2_hbMakeCodeLengths && projects/bzip2/trial/difffuzz/build/BZ2_hbMakeCodeLengths -max_total_time=120 -timeout=60 -max_len=4096"]

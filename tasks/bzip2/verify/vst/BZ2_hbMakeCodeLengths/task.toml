@@ -1,0 +1,4 @@
+priority = 90
+deps = ["bzip2/verify/vst/BZ2_bz__AssertH__fail", "bzip2/verify/rocqspec/BZ2_hbMakeCodeLengths"]
+paths = ["projects/bzip2/vst/fn/BZ2_hbMakeCodeLengths/*", "projects/bzip2/vst/results/BZ2_hbMakeCodeLengths.toml"]
+verify = ["sh", "-c", "projects/bzip2/vst/check-task.sh BZ2_hbMakeCodeLengths"]
