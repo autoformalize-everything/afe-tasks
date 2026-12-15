@@ -10,6 +10,13 @@ L3.
 
 Read `projects/bzip2/trial/CONTRACT.md` (sections 3 to 5 and 8) and `projects/bzip2/refinedc/AGENTS.md` first.
 
+## Note after attempt 1
+
+Attempt 1 (afe-oss #125) stayed at L1 because RefinedC could not load `Bzip2Spec`. afe-oss #126 wired
+it in: `rocqspec/theories/dune`, the `refinedc/Bzip2Spec` symlink, `extra_theories`, and the check's
+load path. This attempt continues from #125 with `master` merged in. Finish what attempt 1 said
+remained: import `AssignCodes` from `Bzip2Spec`, delete the local copy, and record the level reached.
+
 ## Done when
 
 - `projects/bzip2/refinedc/check-task.sh BZ2_hbAssignCodes` passes.
