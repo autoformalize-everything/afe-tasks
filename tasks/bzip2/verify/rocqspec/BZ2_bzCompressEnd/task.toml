@@ -1,0 +1,4 @@
+priority = 35
+deps = []
+paths = ["projects/bzip2/rocqspec/theories/CompressClose.v", "projects/bzip2/rocqspec/extraction/CompressClose.v", "projects/bzip2/rocqspec/ocaml/CompressClose.ml", "projects/bzip2/rocqspec/ocaml/CompressClose.mli", "projects/bzip2/trial/difffuzz/BZ2_bzCompressEnd.c", "projects/bzip2/trial/difffuzz/BZ2_bzCompressEnd.ml", "projects/bzip2/trial/difffuzz/ffi/Bzip2/DiffFuzz/BZ2_bzCompressEnd.lean"]
+verify = ["sh", "-c", "sh projects/bzip2/trial/difffuzz/build.sh BZ2_bzCompressEnd && projects/bzip2/trial/difffuzz/build/BZ2_bzCompressEnd -max_total_time=120 -timeout=60 -max_len=4096"]

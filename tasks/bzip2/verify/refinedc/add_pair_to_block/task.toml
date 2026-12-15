@@ -1,0 +1,4 @@
+priority = 80
+deps = ["bzip2/verify/rocqspec/add_pair_to_block"]
+paths = ["projects/bzip2/refinedc/fn/add_pair_to_block/*", "projects/bzip2/refinedc/results/add_pair_to_block.toml"]
+verify = ["sh", "-c", "projects/bzip2/refinedc/check-task.sh add_pair_to_block"]

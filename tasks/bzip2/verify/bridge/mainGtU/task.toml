@@ -1,0 +1,4 @@
+priority = 60
+deps = []
+paths = ["projects/bzip2/bridge/fn/mainGtU/*", "projects/bzip2/bridge/results/mainGtU.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh mainGtU"]

@@ -1,0 +1,4 @@
+priority = 65
+deps = []
+paths = ["projects/bzip2/rocqspec/theories/Gt.v", "projects/bzip2/rocqspec/extraction/Gt.v", "projects/bzip2/rocqspec/ocaml/Gt.ml", "projects/bzip2/rocqspec/ocaml/Gt.mli", "projects/bzip2/trial/difffuzz/mainGtU.c", "projects/bzip2/trial/difffuzz/mainGtU.ml", "projects/bzip2/trial/difffuzz/ffi/Bzip2/DiffFuzz/mainGtU.lean"]
+verify = ["sh", "-c", "sh projects/bzip2/trial/difffuzz/build.sh mainGtU && projects/bzip2/trial/difffuzz/build/mainGtU -max_total_time=120 -timeout=60 -max_len=4096"]

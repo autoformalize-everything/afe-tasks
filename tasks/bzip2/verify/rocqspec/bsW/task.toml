@@ -1,0 +1,4 @@
+priority = 85
+deps = []
+paths = ["projects/bzip2/rocqspec/theories/WriteBits.v", "projects/bzip2/rocqspec/extraction/WriteBits.v", "projects/bzip2/rocqspec/ocaml/WriteBits.ml", "projects/bzip2/rocqspec/ocaml/WriteBits.mli", "projects/bzip2/trial/difffuzz/bsW.c", "projects/bzip2/trial/difffuzz/bsW.ml", "projects/bzip2/trial/difffuzz/ffi/Bzip2/DiffFuzz/bsW.lean"]
+verify = ["sh", "-c", "sh projects/bzip2/trial/difffuzz/build.sh bsW && projects/bzip2/trial/difffuzz/build/bsW -max_total_time=120 -timeout=60 -max_len=4096"]
