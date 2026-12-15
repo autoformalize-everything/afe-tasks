@@ -1,0 +1,33 @@
+{
+  "at": 1797372605.0033274,
+  "lock_tip": "9b9ee67ce14fadef63850c3d9ddc2696b952b040",
+  "status": {
+    "author": "imlvts/corey-trial1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-15T22:09:21Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "271e369f9df79b912861d265ce6f5424a6cf6350",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/BZ2_hbCreateDecodeTables/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "271e369f9df79b912861d265ce6f5424a6cf6350",
+      "number": 129,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "667b714887fa3fa0",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/129"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/BZ2_hbCreateDecodeTables",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/BZ2_hbCreateDecodeTables"
+}
