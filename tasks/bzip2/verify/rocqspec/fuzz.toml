@@ -55,3 +55,16 @@ jobs = 4
 max_open = 1
 priority = 95
 paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-bsW"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "bsW"]
+target = "projects/bzip2/trial/difffuzz/build/bsW"
+# an input is at most 1 + 1 + 4 + 1 + 4 + 1 + (63 + 4 + 3) bytes (the harness's header)
+flags = ["-timeout=60", "-max_len=128"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
