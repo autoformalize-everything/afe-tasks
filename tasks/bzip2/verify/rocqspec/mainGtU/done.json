@@ -1,0 +1,33 @@
+{
+  "at": 1797429287.7376428,
+  "lock_tip": "18b8f16613090a058a9dcc131de785034509d5cf",
+  "status": {
+    "author": "imlvts/corey-trial1",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-16T13:54:18Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "cafd0be0eb2e8d37ac978d4fb44dde013c8e7b3a",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/rocqspec/mainGtU/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "cafd0be0eb2e8d37ac978d4fb44dde013c8e7b3a",
+      "number": 152,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "122e353341891f46",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/152"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/rocqspec/mainGtU",
+    "v": 1
+  },
+  "task": "bzip2/verify/rocqspec/mainGtU"
+}
