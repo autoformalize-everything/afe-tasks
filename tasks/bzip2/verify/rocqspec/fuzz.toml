@@ -42,3 +42,43 @@ jobs = 4
 max_open = 1
 priority = 95
 paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-add_pair_to_block"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "add_pair_to_block"]
+target = "projects/bzip2/trial/difffuzz/build/add_pair_to_block"
+# an input is at most 1 + 1 + 1 + 4 + 2 + 32 + 4095 bytes (the harness's header)
+flags = ["-timeout=60", "-max_len=4200"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-bsW"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "bsW"]
+target = "projects/bzip2/trial/difffuzz/build/bsW"
+# an input is at most 1 + 1 + 4 + 1 + 4 + 1 + (63 + 4 + 3) bytes (the harness's header)
+flags = ["-timeout=60", "-max_len=128"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-mainGtU"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "mainGtU"]
+target = "projects/bzip2/trial/difffuzz/build/mainGtU"
+# the explicit bytes reach about 3.2 KB (a 1,024-entry block and its quadrant); the harness's
+# generator fills anything past the input's end
+flags = ["-timeout=60", "-max_len=4096"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
