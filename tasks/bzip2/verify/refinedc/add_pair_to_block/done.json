@@ -1,0 +1,33 @@
+{
+  "at": 1797393906.0040567,
+  "lock_tip": "b85c658feb6b1519a8d617a3e0b665636a063305",
+  "status": {
+    "author": "imlvts/corey-trial2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-16T04:04:21Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "a39755bd5215d4ebec1ce4b38445ad499ce0ed84",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/refinedc/add_pair_to_block/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "a39755bd5215d4ebec1ce4b38445ad499ce0ed84",
+      "number": 140,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "c4204e505c8407d9",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/140"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/refinedc/add_pair_to_block",
+    "v": 1
+  },
+  "task": "bzip2/verify/refinedc/add_pair_to_block"
+}
