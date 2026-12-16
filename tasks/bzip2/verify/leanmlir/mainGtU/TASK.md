@@ -4,7 +4,7 @@ Part of the bzip2 verification trial (`projects/bzip2/trial/README.md`). Take `m
 (`blocksort.c:345-469`, 125 lines, milestone M4 Main sort) as high as you can, up to
 L4.
 
-- **Oracle function:** `Bzip2.Oracle.Compress.MainSort.gt` (exact). Note: private: open private gt from Bzip2.Oracle.Compress.MainSort; (Bool, *budget) = Bool x Int; block and quadrant carry the 34 overshoot entries; i1 != i2
+- **Oracle function:** `Bzip2.Oracle.Compress.MainSort.gt` (exact). Note: private: open private gt from Bzip2.Oracle.Compress.MainSort; (Bool, *budget) = Bool x Int; block and quadrant carry the 34 overshoot entries; i1 != i2. In the results record, write the oracle as `Bzip2.Oracle.Compress.MainSort.gt`: since afe-oss #155, check-task matches a private constant by its user-facing name (the previous attempt, afe-oss #154, has the proof)
 - **Library callees:** none. Their tasks come first; their results records are in
   `projects/bzip2/leanmlir/results/`. For L3, use their proved specs, not their code, and meet their preconditions.
 
