@@ -1,4 +1,4 @@
-priority = 30
+priority = 90
 deps = ["bzip2/verify/prooflib/BZ2_bzlibVersion"]
 paths = ["projects/bzip2/prooflib/fn/BZ2_bz__AssertH__fail/*", "projects/bzip2/prooflib/results/BZ2_bz__AssertH__fail.toml"]
 verify = ["sh", "-c", "projects/bzip2/prooflib/check-task.sh BZ2_bz__AssertH__fail"]
