@@ -68,3 +68,17 @@ jobs = 4
 max_open = 1
 priority = 95
 paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-mainGtU"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "mainGtU"]
+target = "projects/bzip2/trial/difffuzz/build/mainGtU"
+# the explicit bytes reach about 3.2 KB (a 1,024-entry block and its quadrant); the harness's
+# generator fills anything past the input's end
+flags = ["-timeout=60", "-max_len=4096"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
