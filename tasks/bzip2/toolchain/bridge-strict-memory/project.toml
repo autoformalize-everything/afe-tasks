@@ -1,0 +1,29 @@
+# The bridge-strict-memory setup task's project: image and review prompt are project-level in
+# afe-fleet, so this task has its own project.toml (the nearest one applies). The task is TASK.md.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-bridge:dev"
+prepare = ["sh", "projects/bzip2/tools/use-image-packages.sh"]
+max_failures = 7
+
+review_prompt = """
+This task makes the bridge track's semantics (projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean)
+stricter: bit-level tracking of uninitialized memory, and C's rules for pointers. Run
+projects/bzip2/bridge/verify.sh and projects/bzip2/bridge/tests/run-library.sh yourself. Judge:
+- every rule of TASK.md is in the semantics, as stated, and each has a test that it fires and a
+  test that it does not fire on the case next to it;
+- nothing got weaker: every UB of the old semantics is still UB;
+- no proof was weakened to pass: each results record keeps its level and statement, or the
+  record says why not, with the run that shows the UB;
+- an UB the new rules find in bzip2 is checked against the C standard (is it UB in C, or only
+  under these rules?) and recorded in trial/bugs.toml accordingly;
+- the documentation says what the semantics now means.
+"""
+
+[agent.work]
+model = "opus-5.5"
+effort = "max"
+
+[agent.review]
+model = "opus-5.5"
+effort = "high"

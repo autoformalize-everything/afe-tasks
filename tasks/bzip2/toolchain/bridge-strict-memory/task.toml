@@ -1,0 +1,10 @@
+# The bridge track's semantics: uninitialized bits and pointers as strictly as C allows
+# (the user's decision, 2026-12-17). Setup work, counted in trial/interventions.toml.
+priority = 86
+paths = [
+  "projects/bzip2/bridge/*",
+  "projects/bzip2/trial/toolchains.md",
+  "projects/bzip2/trial/interventions.toml",
+  "projects/bzip2/trial/bugs.toml",
+]
+verify = ["sh", "-c", "sh projects/bzip2/bridge/verify.sh && sh projects/bzip2/bridge/tests/run-library.sh"]
