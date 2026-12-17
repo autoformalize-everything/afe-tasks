@@ -1,0 +1,15 @@
+# VST cannot verify a reachable goto: six libbz2 functions stay at L0 on the vst track
+# (afe-oss projects/bzip2/trial/toolchains.md, "goto"). This task adds a rule for labels,
+# proved sound against VST's own semantics, without changing VST.
+priority = 85
+paths = [
+  "projects/bzip2/vst/goto/*",
+  "projects/bzip2/vst/tools/check_task.py",
+  "projects/bzip2/vst/build.sh",
+  "projects/bzip2/vst/AGENTS.md",
+  "projects/bzip2/vst/README.md",
+  "projects/bzip2/vst/.gitignore",
+  "projects/bzip2/trial/toolchains.md",
+  "projects/bzip2/trial/interventions.toml",
+]
+verify = ["sh", "-c", "projects/bzip2/vst/goto/check.sh && projects/bzip2/vst/verify.sh"]

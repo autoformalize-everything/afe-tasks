@@ -1,0 +1,28 @@
+# The vst-goto setup task's project: image and review prompt are project-level in afe-fleet, so
+# this task has its own project.toml (the nearest one applies). The task itself is TASK.md.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-vst:dev"
+max_failures = 7
+
+
+review_prompt = """
+This task extends the vst track's toolchain with a rule for `goto`. Run
+projects/bzip2/vst/goto/check.sh yourself, and read the soundness theorem's statement. Judge:
+- the conclusion is VST's own `semax_body` (or `semax_func`), unchanged, not a new predicate;
+- nothing in VST, CompCert, clight/, upstream/ or fn/ changed, and `Print Assumptions` lists only
+  ALLOWED axioms; no Admitted, no Axiom, no `Unset Guard Checking` or similar;
+- the rules are not vacuous: the tests' specs say what the functions compute, and the tests
+  reach their gotos;
+- a function task could use it: the AGENTS.md section is enough to start, and ordinary Floyd
+  works between labels;
+- the toolchains.md and interventions.toml entries are true.
+"""
+
+[agent.work]
+model = "opus-5.5"
+effort = "max"
+
+[agent.review]
+model = "opus-5.5"
+effort = "high"
