@@ -1,0 +1,14 @@
+# Setup work on the bzip2 trial's toolchains (afe-oss projects/bzip2/trial/CONTRACT.md: "patch
+# everything we can"). Unlike the function tasks, these tasks change a track's toolchain; each is
+# counted in projects/bzip2/trial/interventions.toml.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+max_failures = 7
+
+[agent.work]
+model = "opus-5.5"
+effort = "max"
+
+[agent.review]
+model = "opus-5.5"
+effort = "high"
