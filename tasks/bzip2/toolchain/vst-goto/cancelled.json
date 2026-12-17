@@ -1,0 +1,34 @@
+{
+  "at": 1797547014.0239532,
+  "lock_tip": "2c9f052e5ed27ccf056f6766832240484ef0a258",
+  "reason": "dropped by the user: VST stays without goto; the refutation in afe-oss#194 is the result",
+  "status": {
+    "author": null,
+    "epoch": 1,
+    "last": {
+      "at": "2026-12-17T22:36:51Z",
+      "by": "admin",
+      "epoch": 1,
+      "outcome": "cancelled",
+      "reason": "dropped by the user: VST stays without goto; the refutation in afe-oss#194 is the result"
+    },
+    "lease": null,
+    "need": "cancelled",
+    "pr": {
+      "branch": "task/bzip2/toolchain/vst-goto/e1",
+      "draft": true,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "385134334c25a67d5f1196204186929207cf48d1",
+      "number": 194,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "23b1a61cf1349d44",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/194"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/toolchain/vst-goto",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/vst-goto"
+}
