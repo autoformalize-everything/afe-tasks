@@ -1,0 +1,33 @@
+{
+  "at": 1797484617.2224026,
+  "lock_tip": "e04b019c4878def847e9868493e41cf278b804c9",
+  "status": {
+    "author": "imlvts/corey-trial2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-17T05:16:28Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "da5da48437900edf55a88ece56dd71ce6f4cf8b0",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/leanmlir/BZ2_hbMakeCodeLengths/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "da5da48437900edf55a88ece56dd71ce6f4cf8b0",
+      "number": 164,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "291c6a444d0c2638",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/164"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/leanmlir/BZ2_hbMakeCodeLengths",
+    "v": 1
+  },
+  "task": "bzip2/verify/leanmlir/BZ2_hbMakeCodeLengths"
+}
