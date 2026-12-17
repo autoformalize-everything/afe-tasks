@@ -1,0 +1,33 @@
+{
+  "at": 1797547245.0543802,
+  "lock_tip": "424449365d2eb6de434b7893abc75d5ad3847d2c",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-17T22:39:52Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "67d0bc0b82965e031b6ff315328c713e3acf8cc9",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/spec/palette/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "67d0bc0b82965e031b6ff315328c713e3acf8cc9",
+      "number": 195,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "3899c7d538f299b5",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/195"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/spec/palette",
+    "v": 1
+  },
+  "task": "libpng/spec/palette"
+}
