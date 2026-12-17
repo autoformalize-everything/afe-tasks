@@ -1,0 +1,34 @@
+{
+  "at": 1797540843.3160923,
+  "lock_tip": "259bf597a5d06c1fdf692f0f51203371025abb94",
+  "status": {
+    "author": "imlvts/corey-sol1",
+    "epoch": 3,
+    "failed_at": "2026-12-17T20:38:41Z",
+    "last": {
+      "at": "2026-12-17T20:53:34Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "9d1e32d7b8633aeba5fb5e467e9725723c3bd551",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/vst/unRLE_obuf_to_output_FAST/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "9d1e32d7b8633aeba5fb5e467e9725723c3bd551",
+      "number": 178,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "f203917ad4bb60cc",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/178"
+    },
+    "rounds": 0,
+    "strikes": 1,
+    "task": "bzip2/verify/vst/unRLE_obuf_to_output_FAST",
+    "v": 1
+  },
+  "task": "bzip2/verify/vst/unRLE_obuf_to_output_FAST"
+}
