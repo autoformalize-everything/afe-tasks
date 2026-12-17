@@ -1,0 +1,33 @@
+{
+  "at": 1797545279.7558742,
+  "lock_tip": "a6625f2e06d8d6a49ffa9412043ec49e154b729b",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-17T22:07:17Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "85a34f2234e7a33d1e9c7b95a0732df7947a2027",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/chunk/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "85a34f2234e7a33d1e9c7b95a0732df7947a2027",
+      "number": 101,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "b50ceb788966b507",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/101"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/proofs/chunk",
+    "v": 1
+  },
+  "task": "libpng/proofs/chunk"
+}
