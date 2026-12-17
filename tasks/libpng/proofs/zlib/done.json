@@ -1,0 +1,33 @@
+{
+  "at": 1797548678.7187407,
+  "lock_tip": "d1b27ea8cdd1ae1019ad0d557d84c4a55a1c6111",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 9,
+    "last": {
+      "at": "2026-12-17T23:04:00Z",
+      "by": "admin",
+      "epoch": 9,
+      "merged_sha": "28d88f15cc78620bba5a2c9bf0fe96d5d1400a45",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/zlib/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "28d88f15cc78620bba5a2c9bf0fe96d5d1400a45",
+      "number": 100,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "46cc21fd8c458b41",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/100"
+    },
+    "rounds": 2,
+    "strikes": 0,
+    "task": "libpng/proofs/zlib",
+    "v": 1
+  },
+  "task": "libpng/proofs/zlib"
+}
