@@ -1,0 +1,33 @@
+{
+  "at": 1797548035.60142,
+  "lock_tip": "86692891f9932086ce8df6e17917ac2457f2f69f",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 6,
+    "last": {
+      "at": "2026-12-17T22:53:19Z",
+      "by": "admin",
+      "epoch": 6,
+      "merged_sha": "a95c2a271857315ef6ec3e4eb9348a6b202591fc",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/ffi/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "a95c2a271857315ef6ec3e4eb9348a6b202591fc",
+      "number": 99,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "948c58632435f4e4",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/99"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/fuzz/ffi",
+    "v": 1
+  },
+  "task": "libpng/fuzz/ffi"
+}
