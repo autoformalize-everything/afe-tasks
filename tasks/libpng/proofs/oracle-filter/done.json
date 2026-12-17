@@ -1,0 +1,34 @@
+{
+  "at": 1797546271.1022737,
+  "lock_tip": "267c3f7f82b6d7eebf9f2af74f4e800499f13ef2",
+  "status": {
+    "author": "imlvts/corey-sol3",
+    "epoch": 5,
+    "failed_at": "2026-12-04T16:46:45Z",
+    "last": {
+      "at": "2026-12-17T22:23:54Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "870a853e78ff734ba418babe99a9abfc0da332c3",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/oracle-filter/e3",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "870a853e78ff734ba418babe99a9abfc0da332c3",
+      "number": 87,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "fe79e0db30854f40",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/87"
+    },
+    "rounds": 0,
+    "strikes": 1,
+    "task": "libpng/proofs/oracle-filter",
+    "v": 1
+  },
+  "task": "libpng/proofs/oracle-filter"
+}
