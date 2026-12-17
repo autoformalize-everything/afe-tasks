@@ -1,0 +1,33 @@
+{
+  "at": 1797544779.8564575,
+  "lock_tip": "a1e4e43a6c27d146e29c2afd33e4e8503405afbf",
+  "status": {
+    "author": "imlvts/corey-sol1",
+    "epoch": 5,
+    "last": {
+      "at": "2026-12-17T21:58:59Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "84bdcc4e38a08d8ab8e85c321c09dd41adb65f1c",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/spec/header/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "84bdcc4e38a08d8ab8e85c321c09dd41adb65f1c",
+      "number": 66,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "d7fd53b32039eb43",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/66"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/spec/header",
+    "v": 1
+  },
+  "task": "libpng/spec/header"
+}
