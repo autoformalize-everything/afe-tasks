@@ -1,0 +1,33 @@
+{
+  "at": 1797478970.272389,
+  "lock_tip": "2c1bf1534cc149f20792f2d1e31b8f808f85fef3",
+  "status": {
+    "author": "imlvts/corey-trial1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-17T03:42:22Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "bf42d5f1ed196ba5aac19c8c764762b5e48672a2",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/leanmlir/BZ2_bz__AssertH__fail/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "bf42d5f1ed196ba5aac19c8c764762b5e48672a2",
+      "number": 161,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "79e769c93384b222",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/161"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/leanmlir/BZ2_bz__AssertH__fail",
+    "v": 1
+  },
+  "task": "bzip2/verify/leanmlir/BZ2_bz__AssertH__fail"
+}
