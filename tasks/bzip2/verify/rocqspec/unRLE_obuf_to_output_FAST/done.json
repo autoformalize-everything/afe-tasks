@@ -1,0 +1,33 @@
+{
+  "at": 1797533201.7775128,
+  "lock_tip": "2710b0e5682d015ad1553960cefe016bde3258c1",
+  "status": {
+    "author": "imlvts/corey-trial1",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-17T18:46:14Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "30549670f2920c627ae0165322374f3f04a29753",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/rocqspec/unRLE_obuf_to_output_FAST/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "30549670f2920c627ae0165322374f3f04a29753",
+      "number": 170,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "052af73472231b0d",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/170"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/rocqspec/unRLE_obuf_to_output_FAST",
+    "v": 1
+  },
+  "task": "bzip2/verify/rocqspec/unRLE_obuf_to_output_FAST"
+}
