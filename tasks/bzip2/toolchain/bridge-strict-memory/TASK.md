@@ -31,24 +31,37 @@ the rule.
 
 ## 2. Pointers, as C has them
 
-Follow C11 (6.5.6, 6.5.8, 6.5.9, 6.2.4) and, for pointers turned into integers, the provenance
-model of ISO/IEC TS 6010 (PNVI-ae-udi). Cite the clause in each rule's doc string.
+Every pointer has provenance: the object it was derived from. Follow C11 (6.5.6, 6.5.8, 6.5.9,
+6.2.4), and be stricter than ISO/IEC TS 6010 where it is lenient: a pointer keeps its provenance
+only while it is derived from a valid pointer by the operations below; a pointer changed in
+place loses it. Cite the clause (or say "stricter than C") in each rule's doc string.
 
 - A pointer is null, a function, or an object (its provenance) and an offset. Pointer arithmetic
   must stay within `[0, size]` of its object (one past the end allowed, not dereferenced), with
   or without `inbounds`; only `+ 0` on null.
 - A relational comparison of pointers (`icmp` `ult`, `ule`, `ugt`, `uge`, signed or not) needs
   both in the same object; equality may compare any two.
-- `ptrtoint` gives an integer that keeps the pointer's provenance and exposes its object. The
-  difference of two such integers (how clang lowers pointer subtraction, `generateMTFValues`)
-  needs the same object; arithmetic on one keeps its provenance. `inttoptr` (if the lifter meets
-  one) gives a pointer only into an exposed object, else UB.
+- `ptrtoint` gives an integer that remembers the pointer's object. The difference of two such
+  integers (how clang lowers pointer subtraction, `generateMTFValues`) needs the same object and
+  is a plain integer. `inttoptr` gives a pointer **without provenance**, whatever the integer:
+  any use of it other than copying is UB (stricter than C, whose TS 6010 lets it pick up an
+  exposed object's provenance).
+- **A pointer changed in place is invalid.** A pointer stored in memory is its 8 fragments, each
+  knowing its pointer and its position. A pointer load gets a valid pointer only when the 8 bytes
+  are the fragments 0..7 of one valid pointer, in order. If any of its bytes was overwritten (an
+  integer store over part of it, a fragment of another pointer, an undefined byte), the load
+  gives an invalid pointer: copying it is allowed, any other use is UB. An integer load of a
+  pointer's bytes is UB, as now.
 - When an object's lifetime ends (`free`, or the return of the function that made a stack
   object), every pointer to it becomes indeterminate: any use other than copying it
   (dereference, arithmetic, comparison, `ptrtoint`, a call, `free`) is UB.
-- A pointer stored in memory is its 8 fragments, as now. Copying the fragments byte by byte (an
-  `i8` load and store, `memcpy`) keeps the pointer; any other use of a fragment (arithmetic, a
-  branch, an integer load wider than a byte) is UB.
+- Copying a pointer's fragments byte by byte (an `i8` load and store, `memcpy`), all 8 in order,
+  keeps the pointer valid; any other use of a fragment (arithmetic, a branch, an integer load
+  wider than a byte) is UB.
+
+Tests for this part include: a pointer with one byte overwritten and stored back, then
+dereferenced (UB); the same pointer copied byte by byte, all 8 in order (valid); `inttoptr` of
+a `ptrtoint` of a valid pointer, dereferenced (UB).
 
 ## Keep everything that holds today
 
