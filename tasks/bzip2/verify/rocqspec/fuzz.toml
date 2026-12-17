@@ -82,3 +82,18 @@ jobs = 4
 max_open = 1
 priority = 95
 paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-unRLE_obuf_to_output_FAST"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "unRLE_obuf_to_output_FAST"]
+target = "projects/bzip2/trial/difffuzz/build/unRLE_obuf_to_output_FAST"
+# the explicit bytes cover a 512-entry block's bytes and links and its calls' states; the
+# harness's generator fills anything past the input's end, up to 4,096 entries (or 262,143 for
+# one input in 4,096, chosen by a hash of the input)
+flags = ["-timeout=60", "-max_len=4096"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
