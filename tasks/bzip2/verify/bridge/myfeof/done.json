@@ -1,0 +1,33 @@
+{
+  "at": 1797542438.9624994,
+  "lock_tip": "506d51a08b267f41c784948836547e5696b10319",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-17T21:19:52Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "4c7eb61c28641db16a649cc198d1483595535d52",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/myfeof/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "4c7eb61c28641db16a649cc198d1483595535d52",
+      "number": 188,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "6b515186a875dc6b",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/188"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/myfeof",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/myfeof"
+}
