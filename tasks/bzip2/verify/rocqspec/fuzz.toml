@@ -97,3 +97,16 @@ jobs = 4
 max_open = 1
 priority = 95
 paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+
+[[campaign]]
+name = "difffuzz-BZ2_bzCompressEnd"
+build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "BZ2_bzCompressEnd"]
+target = "projects/bzip2/trial/difffuzz/build/BZ2_bzCompressEnd"
+# an input is 1 + 4 + 4 bytes (the harness's header); the rest is ignored
+flags = ["-timeout=60", "-max_len=64"]
+every = "1h"
+minutes = 15
+jobs = 4
+max_open = 1
+priority = 95
+paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
