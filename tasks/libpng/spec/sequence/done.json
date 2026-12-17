@@ -1,0 +1,33 @@
+{
+  "at": 1797549164.9196153,
+  "lock_tip": "b2b7a4ee59efa16b51d241d999a53b0a560483a3",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 6,
+    "last": {
+      "at": "2026-12-17T23:12:05Z",
+      "by": "admin",
+      "epoch": 6,
+      "merged_sha": "77099a2538e966ea56f9f8b7d196006a33039312",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/spec/sequence/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "77099a2538e966ea56f9f8b7d196006a33039312",
+      "number": 196,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "197e8b6708ef076e",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/196"
+    },
+    "rounds": 2,
+    "strikes": 0,
+    "task": "libpng/spec/sequence",
+    "v": 1
+  },
+  "task": "libpng/spec/sequence"
+}
