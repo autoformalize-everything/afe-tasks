@@ -1,0 +1,33 @@
+{
+  "at": 1797549049.3159375,
+  "lock_tip": "69a64eef3788e0afc545c1a9f902d7fd31ad9e62",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-17T23:10:11Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "9f409245035d10e860bd6b65edb007b4f141af2a",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/oracle-ihdr/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "9f409245035d10e860bd6b65edb007b4f141af2a",
+      "number": 198,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "7275942fe2b8f665",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/198"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/proofs/oracle-ihdr",
+    "v": 1
+  },
+  "task": "libpng/proofs/oracle-ihdr"
+}
