@@ -113,13 +113,29 @@ bound: "calling this function allocates at most X bytes of stack".
 - **`StackRoom E m X`**: `stackUse m + X ≤ E.stack`.
 - **The bound.** Every function that a results record's theorem runs gets
   `<f>_stack : ∀ E m args fuel, StackRoom E m X → ...`, with `X` a numeral and no other
-  hypothesis. On every input, UB included, the run does not stop with `Stop.stack`. When it
+  hypothesis (but the one "Calls" below allows). On every input, UB included, the run does not stop with `Stop.stack`. When it
   returns, `stackUse` of the final memory is that of `m`: the frame's objects are dead. As the
   statement quantifies over `E.stack`, this says the run never takes more than `X` bytes beyond
   what was in use at the call. libbz2 has no recursion and no variable-length arrays, so `X` does
-  not depend on the input; if some function's use does, stop and report it. A caller's bound
-  comes from its own objects and its callees' `_stack` theorems (its own frame plus the largest
-  callee bound at any call site); say so in `RECIPES.md`.
+  not depend on the input; if some function's use does, stop and report it.
+- **Calls.** `E.call` is arbitrary, so a function that makes calls cannot bound its stack
+  without assuming the callees' bounds. Its `_stack` theorem, and only its, takes exactly one
+  more hypothesis, `E.CallsFit B`: `B` lists each function it calls with that callee's bound, as
+  numerals (`[("BZ2_bz__AssertH__fail", 0), ("fgetc", 0)]`). `CallsFit` says: a call of `f`, for
+  `(f, Y)` in `B`, made with `StackRoom E m Y`, never stops with `Stop.stack`, and when it
+  returns the live stack objects are the ones it started with. Bounds in `B`:
+  - a library function: its own `_stack` bound. A lemma shows that the callees' `_stack`
+    theorems give `CallsFit` when `E.call` runs the lifted library, so the bounds compose.
+  - an external function (libc): 0, since it makes no objects of the semantics;
+  - an indirect call (`callInd`, for example the allocator callbacks `bzalloc` and `bzfree`):
+    one entry that covers every target, with the bound the theorem assumes for them, 0 for the
+    callbacks today. The README says this is an assumption about user code.
+
+  The caller's `X` is its own frame plus the largest `Y` in `B`, the least such number.
+  `tools/check_task.py` checks that `B` names exactly the functions `Lifted.lean` calls, and
+  that each library callee's `Y` is that callee's `stack`. Say all this in `RECIPES.md`. The
+  branch of the earlier attempt has `CallsFit` for callees of bound 0 only; generalize it, so
+  that a caller of `BZ2_hbMakeCodeLengths` (bound 5216) can state its bound.
 - **Tight.** Each function's `Example.lean` shows that `X` is the least bound: run on some
   input, the function returns with `StackRoom E m X` and stops with `Stop.stack` with one
   16-byte step less room.
@@ -134,6 +150,9 @@ bound: "calling this function allocates at most X bytes of stack".
   each of the record's theorems takes `StackRoom` with that number (a test of the check, in the
   way the track tests its other checks). From now on a function task proves `<f>_stack` with its
   theorems: say so in `AGENTS.md`.
+- **Names.** Where Mathlib's naming linter rejects a function's C name (the `__` of
+  `BZ2_bz__AssertH__fail`), the `_stack` theorem uses the stem its other theorems use
+  (`assertHFail_stack`), and `tools/check_task.py` maps it; no linter is switched off.
 - These are bytes of the semantics' objects, not of the machine stack: a compiled frame also
   holds saved registers and spills, and can drop objects that live in registers. `README.md`
   says so.
