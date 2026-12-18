@@ -1,0 +1,33 @@
+{
+  "at": 1797554824.6193814,
+  "lock_tip": "f987012cc0f63e1430ac1cf6932bb4e09690ded2",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 5,
+    "last": {
+      "at": "2026-12-18T00:46:32Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "3087558c3290e745ab476dedf898d4e93cd55be8",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/spec/scanline/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "3087558c3290e745ab476dedf898d4e93cd55be8",
+      "number": 193,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "a5da1761863caf1b",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/193"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/spec/scanline",
+    "v": 1
+  },
+  "task": "libpng/spec/scanline"
+}
