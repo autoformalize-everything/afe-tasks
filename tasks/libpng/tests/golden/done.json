@@ -1,0 +1,33 @@
+{
+  "at": 1797557068.5571005,
+  "lock_tip": "6bd39fe0fe6ce6cda8e99805f037848449887979",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-18T01:23:54Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "962380cd0e538ee4d53e194ee05050abffe413f3",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/tests/golden/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "962380cd0e538ee4d53e194ee05050abffe413f3",
+      "number": 208,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "c10e08751aba5370",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/208"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/tests/golden",
+    "v": 1
+  },
+  "task": "libpng/tests/golden"
+}
