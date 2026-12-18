@@ -1,0 +1,33 @@
+# The bridge-quirks setup task's project: image and review prompt are project-level in
+# afe-fleet, so this task has its own project.toml (the nearest one applies). The task is TASK.md.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-bridge:dev"
+prepare = ["sh", "projects/bzip2/tools/use-image-packages.sh"]
+max_failures = 7
+
+review_prompt = """
+This task adds quirks to the bridge track (projects/bzip2/bridge/): named, opt-in definitions of
+specific UB in the semantics, which a theorem must state as a hypothesis, and the first quirk,
+cmpDeadPtr (== and != on a pointer into a dead object compare addresses). Run
+projects/bzip2/bridge/verify.sh and projects/bzip2/bridge/tests/run-library.sh yourself. Judge:
+- with every quirk off the semantics is exactly the strict one;
+- cmpDeadPtr defines equality of a dead pointer and nothing else: every other UB is still UB
+  with it on, and the tests show it;
+- no existing theorem gained a hypothesis about the quirks, or lost or changed anything;
+- every theorem that uses a quirk states it, its record lists it, check_task.py enforces both
+  directions, and the case the quirk lets through (the dead owner's address equal to the
+  stream's) has its own lemma;
+- the layout lets a new object take a dead one's addresses, theorems quantify over every
+  placement that meets C's guarantees among live objects, and nothing rules out reuse;
+- each quirk's documentation gives the C clause, the definition, why it is reasonable, the code
+  that needs it and the bugs.toml entry, and AGENTS.md says function tasks never add quirks.
+"""
+
+[agent.work]
+model = "opus-5.5"
+effort = "max"
+
+[agent.review]
+model = "opus-5.5"
+effort = "high"
