@@ -1,0 +1,33 @@
+{
+  "at": 1797621455.4857428,
+  "lock_tip": "bd2f18c5fdc2803141843028ad1a9723188e0552",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 7,
+    "last": {
+      "at": "2026-12-18T19:17:08Z",
+      "by": "admin",
+      "epoch": 7,
+      "merged_sha": "f7a0f23a254ffd4c6d62a33a6f200ee25a829162",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/bridge-quirks/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "f7a0f23a254ffd4c6d62a33a6f200ee25a829162",
+      "number": 218,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "e5989e4ef6bdc54d",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/218"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "bzip2/toolchain/bridge-quirks",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/bridge-quirks"
+}
