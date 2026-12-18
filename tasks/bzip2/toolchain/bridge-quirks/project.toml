@@ -7,14 +7,22 @@ prepare = ["sh", "projects/bzip2/tools/use-image-packages.sh"]
 max_failures = 7
 
 review_prompt = """
-This task adds quirks to the bridge track (projects/bzip2/bridge/): named, opt-in definitions of
-specific UB in the semantics, which a theorem must state as a hypothesis, and the first quirk,
-cmpDeadPtr (== and != on a pointer into a dead object compare addresses). Run
-projects/bzip2/bridge/verify.sh and projects/bzip2/bridge/tests/run-library.sh yourself. Judge:
+This task adds quirks and stack bounds to the bridge track (projects/bzip2/bridge/): quirks
+are named, opt-in definitions of specific UB in the semantics, which a theorem must state as a
+hypothesis; the first quirk is cmpDeadPtr (== and != on a pointer into a dead object compare
+addresses). Run projects/bzip2/bridge/verify.sh and projects/bzip2/bridge/tests/run-library.sh
+yourself. Judge:
 - with every quirk off the semantics is exactly the strict one;
 - cmpDeadPtr defines equality of a dead pointer and nothing else: every other UB is still UB
   with it on, and the tests show it;
-- no existing theorem gained a hypothesis about the quirks, or lost or changed anything;
+- no existing theorem gained a hypothesis about the quirks; the only changes to existing
+  statements are the StackRoom hypothesis and, in exact memory postconditions, the addresses
+  the placement gave the run's stack objects; levels, other hypotheses and caller-visible
+  conclusions are unchanged;
+- the stack: alloca past E.stack stops with Stop.stack (not Stop.ub), within it always gets a
+  legal address, possibly a dead frame's; every function a record runs has a <f>_stack theorem
+  with a numeral bound and no other hypothesis, its Example shows the bound is tight, records
+  carry stack = X and check_task.py checks it;
 - every theorem that uses a quirk states it, its record lists it, check_task.py enforces both
   directions, and the case the quirk lets through (the dead owner's address equal to the
   stream's) has its own lemma;

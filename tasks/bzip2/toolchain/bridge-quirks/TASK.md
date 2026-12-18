@@ -1,4 +1,4 @@
-# Setup: quirks, UB defined on purpose, as explicit assumptions of the bridge track
+# Setup: quirks (UB defined on purpose) and stack bounds for the bridge track
 
 The bridge track (`projects/bzip2/bridge/`; read its `README.md`, `AGENTS.md` and `RECIPES.md`,
 then `projects/bzip2/trial/README.md` and `CONTRACT.md`) has a strict memory model
@@ -77,7 +77,8 @@ dead original: then the check passes and the call goes on.
   placement. Nothing in the semantics or in a theorem's hypotheses may rule reuse out, and the
   documentation of the layout says that its guarantees are about live objects. The layout
   change may need a proof to change where it used the bump layout's addresses (`ptrtoint`, the
-  difference of two pointers into one object): its statement and level stay as they are.
+  difference of two pointers into one object): its level stays as it is, and its statement
+  changes only as "The stack" below says.
 
 For every function whose results record narrowed a precondition only because a dead-pointer
 equality is UB (at least `BZ2_bzCompressEnd`; check the other records), keep the strict
@@ -92,6 +93,51 @@ theorem as it is and add, under `E.quirks.cmpDeadPtr = true`:
 The record lists `quirks = ["cmpDeadPtr"]`. The `trial/bugs.toml` entry for this UB (the
 strict-memory task adds it; add it here if it is missing) names the quirk.
 
+## The stack
+
+The layout covers stack objects too: the `trial/bugs.toml` case includes a `bz_stream` on the
+stack whose frame has returned, and a later frame's locals may take its address. Once `alloca`
+picks an address in the finite 64-bit space under C's guarantees, it can fail, and no theorem
+says how much stack it needs. So the stack becomes a resource that every theorem states, as a
+bound: "calling this function allocates at most X bytes of stack".
+
+- **Stack use.** `Mem.stackUse m`: the bytes the live stack objects of `m` take, each as the
+  layout reserves it (its size rounded up to 16, plus the gap). `Env` gets `stack : Nat`, the
+  bytes available to stack objects: what is left of the thread's stack. The placement must give a
+  legal address (`Placement.Guarantee`) to every stack allocation that keeps `stackUse` within
+  `E.stack`, whatever the heap holds: the stack's room is the `Env`'s to provide, as an OS
+  reserves a thread's stack. Heap allocation is unchanged (`malloc` may return null).
+- **Running out.** An `alloca` that would take `stackUse` past `E.stack` stops with a new
+  `Stop.stack`, a resource stop like `Stop.fuel`, never `Stop.ub`: running out of stack is not a
+  property of the program's values, and C does not define it.
+- **`StackRoom E m X`**: `stackUse m + X ≤ E.stack`.
+- **The bound.** Every function that a results record's theorem runs gets
+  `<f>_stack : ∀ E m args fuel, StackRoom E m X → ...`, with `X` a numeral and no other
+  hypothesis. On every input, UB included, the run does not stop with `Stop.stack`. When it
+  returns, `stackUse` of the final memory is that of `m`: the frame's objects are dead. As the
+  statement quantifies over `E.stack`, this says the run never takes more than `X` bytes beyond
+  what was in use at the call. libbz2 has no recursion and no variable-length arrays, so `X` does
+  not depend on the input; if some function's use does, stop and report it. A caller's bound
+  comes from its own objects and its callees' `_stack` theorems (its own frame plus the largest
+  callee bound at any call site); say so in `RECIPES.md`.
+- **Tight.** Each function's `Example.lean` shows that `X` is the least bound: run on some
+  input, the function returns with `StackRoom E m X` and stops with `Stop.stack` with one
+  16-byte step less room.
+- **The existing theorems** gain one hypothesis, `StackRoom E m X` with their function's `X`,
+  which is what makes every `alloca` succeed. Where a postcondition gives the final memory
+  exactly, the stack objects the run allocated carry the addresses the placement gave them,
+  dead after the return, in place of fixed ones. Nothing else in a statement changes: every
+  other hypothesis, every conclusion a caller can see, and the level stay as they are. The
+  revised theorems hold for every placement that meets C's guarantees, reuse included.
+- **Records** get a field `stack = X` (bytes, the semantics' bytes). `tools/check_task.py`
+  checks that a record at L1 or above has it, that it is the numeral in `<f>_stack`, and that
+  each of the record's theorems takes `StackRoom` with that number (a test of the check, in the
+  way the track tests its other checks). From now on a function task proves `<f>_stack` with its
+  theorems: say so in `AGENTS.md`.
+- These are bytes of the semantics' objects, not of the machine stack: a compiled frame also
+  holds saved registers and spills, and can drop objects that live in registers. `README.md`
+  says so.
+
 ## Tests
 
 - In `bridge/tests/Rules.lean`, for `ptrEq` and `ptrNe`: a dead pointer with the quirk off (UB,
@@ -101,6 +147,9 @@ strict-memory task adds it; add it here if it is missing) names the quirk.
   (UB); on, a pointer without provenance and an invalid one compared (UB).
 - In each such function's `Example.lean`: the run with a dead owner, with the quirk off (UB)
   and on (both address cases).
+- In `bridge/tests/Rules.lean`, for `alloca`: success within `E.stack`, `Stop.stack` past it,
+  a stack object that takes a dead frame's address under a reusing placement, and `stackUse`
+  back to its old value after a frame returns.
 - `tools/check_task.py`: a record whose theorem needs a quirk it does not list fails, as does
   one listing a quirk no theorem needs or one that is not a field of `Quirks` (a test of the
   check, in the way the track tests its other checks).
@@ -112,13 +161,17 @@ strict-memory task adds it; add it here if it is missing) names the quirk.
   why, the code that needs it, the bugs.toml entry).
 - `bridge/AGENTS.md`: how a function task states a quirk theorem and its record, and that it
   never adds a quirk itself.
-- `trial/toolchains.md`: the bridge scorecard's memory-model cell names the quirks.
+- `bridge/README.md`: a section "The stack": the budget, `Stop.stack`, `StackRoom`, the
+  `_stack` theorems, and a table of each function's `X`.
+- `trial/toolchains.md`: the bridge scorecard's memory-model cell names the quirks and the stack
+  bounds.
 - `trial/interventions.toml`: an entry (track bridge, by "fleet", this task).
 
 ## Done when
 
 - `projects/bzip2/bridge/verify.sh` and `projects/bzip2/bridge/tests/run-library.sh` pass.
-- The mechanism, the quirk, the theorems, tests and documentation above are in place.
+- The mechanism, the quirk, the stack bounds, the theorems, tests and documentation above are
+  in place.
 
 ## Files
 

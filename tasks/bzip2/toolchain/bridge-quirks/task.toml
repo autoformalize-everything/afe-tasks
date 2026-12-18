@@ -1,6 +1,7 @@
 # The bridge track gets quirks: named, opt-in definitions of specific UB, which a theorem must
 # state as an assumption; the first defines == and != on a dead pointer (the user's decision,
-# 2026-12-18).
+# 2026-12-18). Its stack becomes a budget, and every theorem states its function's bound
+# (the user's decision, 2026-12-18).
 # Setup work, counted in trial/interventions.toml.
 priority = 85
 deps = ["bzip2/toolchain/bridge-strict-memory"]
