@@ -15,9 +15,13 @@ the rule.
   "defined" mask; a store keeps the mask. Copying undefined bits is not UB.
 - Propagation, as MemorySanitizer does it: `and` is defined where both bits are, or either is a
   defined 0; `or` where both are, or either is a defined 1; `xor`, `not`, `trunc`, `zext`,
-  `sext`, `bitcast` and shifts by a defined amount carry the mask bit by bit; every other
-  operation (arithmetic, comparisons, `select` results, phis) has every result bit undefined
-  when any input bit is undefined.
+  `sext`, `bitcast` and shifts by a defined amount carry the mask bit by bit; `select` and phi
+  give the value they pick with its own mask (the condition must be defined, below), as
+  MemorySanitizer does: clang turns `c ? x : y` into a `select` of both arms, and C reads only
+  the arm it takes (C11 6.5.15p4), so an undefined bit in the other arm is not UB; every other
+  operation (arithmetic, comparisons) has every result bit undefined when any input bit is
+  undefined. An operation whose UB the defined bits already decide (an `nuw`/`nsw` overflow, a
+  shift by the width or more) is UB as before, whatever the undefined bits are.
 - UB when an undefined bit reaches: a branch, `switch` or `select` condition; an address (a
   `getelementptr` index, a pointer's offset); a divisor; a shift amount; a pointer that is
   called; an argument of an external function (libc, stdio, `bzalloc`/`bzfree`); or the bytes
@@ -63,16 +67,31 @@ Tests for this part include: a pointer with one byte overwritten and stored back
 dereferenced (UB); the same pointer copied byte by byte, all 8 in order (valid); `inttoptr` of
 a `ptrtoint` of a valid pointer, dereferenced (UB).
 
+## Not in this task
+
+- **Bounds of an array inside a struct.** The object of a pointer is its allocation (`alloca`,
+  `malloc`, a global): arithmetic within `[0, size]` of that is allowed, even past the end of an
+  array member (C11 6.5.6p8 is stricter). Tracking member bounds would mean carrying them through
+  every field access in the lifter; record it as a known gap in `trial/toolchains.md`.
+- **Adjacent objects.** C11 6.5.9p6 makes a pointer one past the end of an object equal to the
+  start of an object that immediately follows it. Make the address layout (`E.addr`) keep a gap
+  between objects, document it, and test it, rather than modelling adjacency.
+
 ## Keep everything that holds today
 
 - The lifter (`tools/lift_llvm.py`) may change, to tell the lifted code what it now needs (for
   example which comparisons are of pointers); regenerate every `Lifted.lean` and
   `Lifted/Library.lean`, and keep `--check` passing.
 - Every function with a results record (`bridge/results/*.toml`: 6 at L4, 2 at L3, 3 at L1 on
-  master when this task was written, and any merged since) keeps its level and statement, with
-  its proof repaired (`bridge/RECIPES.md`, and `Proofs/Ops.lean` for the shared lemmas: one `run_`
-  lemma per operation, now with the masks and the pointer rules). A theorem that needed
-  `E.junk`-style quantification now needs the defined bits instead.
+  master when this task was written, and any merged since) keeps its level, with its proof
+  repaired (`bridge/RECIPES.md`, and `Proofs/Ops.lean` for the shared lemmas: one `run_` lemma
+  per operation, now with the masks and the pointer rules). Its conclusion stays the same on
+  every input that meets the new rules. A precondition may be strengthened only where a checked
+  run meets the old preconditions and reaches a UB these rules add (for example a dead owner
+  pointer that `BZ2_bzCompressEnd` compares, `bzlib.c:474`), and the record cites that run. Do
+  not strengthen it beyond that: a value the C code ignores (the result of `ungetc` or
+  `fprintf`) may be undefined. A theorem that needed `E.junk`-style quantification now needs the
+  defined bits instead.
 - `tests/run-library.sh` passes: the lifted compressor and decompressor, on its five inputs,
   give the C library's bytes, with no UB and with fully defined output.
 - New tests in `bridge/tests/`: for each rule above, a small case where it fires and the

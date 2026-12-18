@@ -12,9 +12,12 @@ stricter: bit-level tracking of uninitialized memory, and C's rules for pointers
 projects/bzip2/bridge/verify.sh and projects/bzip2/bridge/tests/run-library.sh yourself. Judge:
 - every rule of TASK.md is in the semantics, as stated, and each has a test that it fires and a
   test that it does not fire on the case next to it;
-- nothing got weaker: every UB of the old semantics is still UB;
-- no proof was weakened to pass: each results record keeps its level and statement, or the
-  record says why not, with the run that shows the UB;
+- nothing got weaker: every UB of the old semantics is still UB, except where TASK.md allows
+  the operation (copying an invalid pointer) or defers the stop until the value is used (an
+  uninitialized byte loaded and copied);
+- no proof was weakened to pass: each results record keeps its level and conclusion; a
+  precondition is strengthened only where the record cites a run that meets the old
+  preconditions and reaches a UB the new rules add;
 - an UB the new rules find in bzip2 is checked against the C standard (is it UB in C, or only
   under these rules?) and recorded in trial/bugs.toml accordingly;
 - the documentation says what the semantics now means.
