@@ -1,0 +1,34 @@
+{
+  "at": 1797612941.2734587,
+  "lock_tip": "c6979cc4f388fb26d0cc3a657de9d8ff9e1544a1",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 14,
+    "failed_at": "2026-12-18T14:13:54Z",
+    "last": {
+      "at": "2026-12-18T16:55:14Z",
+      "by": "admin",
+      "epoch": 14,
+      "merged_sha": "8c064c2d85766720c2352f22d4e965613a3acbeb",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "8c064c2d85766720c2352f22d4e965613a3acbeb",
+      "number": 219,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "af6df77ba7017963",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/219"
+    },
+    "rounds": 5,
+    "strikes": 2,
+    "task": "bzip2/toolchain/prooflib-upgrade",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/prooflib-upgrade"
+}
