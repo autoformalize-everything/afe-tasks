@@ -1,0 +1,33 @@
+{
+  "at": 1797554169.4664085,
+  "lock_tip": "7c2d2df786709b25fd313ee7eaee1ce4a7b23a3d",
+  "status": {
+    "author": "imlvts/corey-sol1",
+    "epoch": 11,
+    "last": {
+      "at": "2026-12-18T00:35:35Z",
+      "by": "admin",
+      "epoch": 11,
+      "merged_sha": "f473019383defb4be14b5b9965df9b59504f46f5",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/mutator/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "f473019383defb4be14b5b9965df9b59504f46f5",
+      "number": 199,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "89043abf8b4bdef6",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/199"
+    },
+    "rounds": 4,
+    "strikes": 0,
+    "task": "libpng/fuzz/mutator",
+    "v": 1
+  },
+  "task": "libpng/fuzz/mutator"
+}
