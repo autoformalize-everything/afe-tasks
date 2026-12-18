@@ -1,0 +1,33 @@
+{
+  "at": 1797552730.642605,
+  "lock_tip": "e8dee738878c22bb2e10347a68b43c01c635955d",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-18T00:11:32Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "24d6a16719f236096def19da6e4ef4017718f620",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/unit-rows/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "24d6a16719f236096def19da6e4ef4017718f620",
+      "number": 202,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "27e01fc5a7828513",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/202"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/fuzz/unit-rows",
+    "v": 1
+  },
+  "task": "libpng/fuzz/unit-rows"
+}
