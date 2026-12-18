@@ -1,0 +1,33 @@
+{
+  "at": 1797554266.1103175,
+  "lock_tip": "4870cd9b44648ada6c137e802eed08dfd40063d4",
+  "status": {
+    "author": "imlvts/corey-sol3",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-18T00:37:14Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "b824cb73c36766649ccb2b384dca96a4f4007094",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/push-vm/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "b824cb73c36766649ccb2b384dca96a4f4007094",
+      "number": 204,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "6db674ef35d14b31",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/204"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/fuzz/push-vm",
+    "v": 1
+  },
+  "task": "libpng/fuzz/push-vm"
+}
