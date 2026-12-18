@@ -1,0 +1,34 @@
+{
+  "at": 1797577756.445105,
+  "lock_tip": "b284bc637bed5fd73b608ce7ba82c89fdcc0db4f",
+  "status": {
+    "author": "imlvts/corey-sol3",
+    "epoch": 7,
+    "failed_at": "2026-12-18T01:38:44Z",
+    "last": {
+      "at": "2026-12-18T07:08:47Z",
+      "by": "admin",
+      "epoch": 7,
+      "merged_sha": "8bca6768597a61ef3e907fad35db17f1f995b1b7",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/sequence/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "8bca6768597a61ef3e907fad35db17f1f995b1b7",
+      "number": 214,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "dd6f069a6ec80017",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/214"
+    },
+    "rounds": 2,
+    "strikes": 1,
+    "task": "libpng/proofs/sequence",
+    "v": 1
+  },
+  "task": "libpng/proofs/sequence"
+}
