@@ -104,16 +104,19 @@ bound: "calling this function allocates at most X bytes of stack".
 - **Stack use.** `Mem.stackUse m`: the bytes the live stack objects of `m` take, each as the
   layout reserves it (its size rounded up to 16, plus the gap). `Env` gets `stack : Nat`, the
   bytes available to stack objects: what is left of the thread's stack. The placement must give a
-  legal address (`Placement.Guarantee`) to every stack allocation that keeps `stackUse` within
-  `E.stack`, whatever the heap holds: the stack's room is the `Env`'s to provide, as an OS
-  reserves a thread's stack. Heap allocation is unchanged (`malloc` may return null).
+  legal address (`Placement.Guarantee`) to every allocation of `n` bytes that keeps `stackUse`
+  within `E.stack` (`StackRoom E m (Mem.reserve n)`) in a memory with room in the address space
+  (`Placement.Room E m n`), however the heap's blocks lie within that room. This is a lemma
+  about the placement; the function theorems do not take `Placement.Room`. Heap allocation is
+  unchanged (`malloc` may return null).
 - **Running out.** An `alloca` that would take `stackUse` past `E.stack` stops with a new
   `Stop.stack`, a resource stop like `Stop.fuel`, never `Stop.ub`: running out of stack is not a
   property of the program's values, and C does not define it.
 - **`StackRoom E m X`**: `stackUse m + X ≤ E.stack`.
 - **The bound.** Every function that a results record's theorem runs gets
   `<f>_stack : ∀ E m args fuel, StackRoom E m X → ...`, with `X` a numeral and no other
-  hypothesis (but the one "Calls" below allows). On every input, UB included, the run does not stop with `Stop.stack`. When it
+  hypothesis (but the one "Calls" below allows). On every input, UB included, the run does not
+  stop with `Stop.stack`. When it
   returns, `stackUse` of the final memory is that of `m`: the frame's objects are dead. As the
   statement quantifies over `E.stack`, this says the run never takes more than `X` bytes beyond
   what was in use at the call. libbz2 has no recursion and no variable-length arrays, so `X` does
@@ -137,8 +140,9 @@ bound: "calling this function allocates at most X bytes of stack".
   branch of the earlier attempt has `CallsFit` for callees of bound 0 only; generalize it, so
   that a caller of `BZ2_hbMakeCodeLengths` (bound 5216) can state its bound.
 - **Tight.** Each function's `Example.lean` shows that `X` is the least bound: run on some
-  input, the function returns with `StackRoom E m X` and stops with `Stop.stack` with one
-  16-byte step less room.
+  input with exactly `X` bytes of room, the function ends as specified (it returns, or stops
+  as its specification says, as `BZ2_bz__AssertH__fail` does with `exit(3)`); for `X > 0`, with
+  16 bytes less room it stops with `Stop.stack`. For `X = 0` the run with no room is enough.
 - **The existing theorems** gain one hypothesis, `StackRoom E m X` with their function's `X`,
   which is what makes every `alloca` succeed. Where a postcondition gives the final memory
   exactly, the stack objects the run allocated carry the addresses the placement gave them,
