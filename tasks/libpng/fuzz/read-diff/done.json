@@ -1,0 +1,33 @@
+{
+  "at": 1797555411.1141996,
+  "lock_tip": "1787d1438ac06c34e24977a249186d21d904f53c",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-18T00:56:15Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "ec072fa1e470f77b5aad30d500ed74095772444b",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/read-diff/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "ec072fa1e470f77b5aad30d500ed74095772444b",
+      "number": 206,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "46bae306cbeb09c9",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/206"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/fuzz/read-diff",
+    "v": 1
+  },
+  "task": "libpng/fuzz/read-diff"
+}
