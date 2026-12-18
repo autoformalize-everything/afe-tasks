@@ -1,0 +1,11 @@
+# The bridge track's strict memory model gets an escape hatch for comparing a dead pointer with
+# == or !=, which a theorem must state as an assumption (the user's decision, 2026-12-18).
+# Setup work, counted in trial/interventions.toml.
+priority = 85
+deps = ["bzip2/toolchain/bridge-strict-memory"]
+paths = [
+  "projects/bzip2/bridge/*",
+  "projects/bzip2/trial/toolchains.md",
+  "projects/bzip2/trial/interventions.toml",
+]
+verify = ["sh", "-c", "sh projects/bzip2/bridge/verify.sh && sh projects/bzip2/bridge/tests/run-library.sh"]

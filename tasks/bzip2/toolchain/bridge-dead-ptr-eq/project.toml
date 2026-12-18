@@ -1,0 +1,31 @@
+# The bridge-dead-ptr-eq setup task's project: image and review prompt are project-level in
+# afe-fleet, so this task has its own project.toml (the nearest one applies). The task is TASK.md.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-bridge:dev"
+prepare = ["sh", "projects/bzip2/tools/use-image-packages.sh"]
+max_failures = 7
+
+review_prompt = """
+This task adds one escape hatch to the bridge track's strict memory model
+(projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean): with the flag E.cmpDead, == and != may
+compare a pointer into a dead object, by address. Run projects/bzip2/bridge/verify.sh and
+projects/bzip2/bridge/tests/run-library.sh yourself. Judge:
+- the hatch covers equality of a dead pointer and nothing else: every other UB of the strict
+  model is still UB with the flag on, and the tests show it;
+- with the flag off the semantics is exactly as before;
+- no existing theorem gained a hypothesis about the flag, or lost or changed anything;
+- every theorem that uses the hatch states E.cmpDead = true, its record says so, and the case
+  the hatch lets through (the dead owner's address equal to the stream's) has its own lemma;
+- the layout lets a new object take a dead one's addresses, theorems quantify over every placement
+  that meets C's guarantees among live objects, and nothing rules out reuse;
+- the documentation says what the flag allows and that it is an assumption beyond C11.
+"""
+
+[agent.work]
+model = "opus-5.5"
+effort = "max"
+
+[agent.review]
+model = "opus-5.5"
+effort = "high"
