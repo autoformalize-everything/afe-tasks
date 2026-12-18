@@ -20,7 +20,8 @@ yourself. Judge:
   the placement gave the run's stack objects; levels, other hypotheses and caller-visible
   conclusions are unchanged;
 - the stack: alloca past E.stack stops with Stop.stack (not Stop.ub), within it always gets a
-  legal address, possibly a dead frame's; every function a record runs has a <f>_stack theorem
+  legal address (given Placement.Room, in a lemma, not in function theorems), possibly a
+  dead frame's; every function a record runs has a <f>_stack theorem
   with a numeral bound and no other hypothesis but, for a function that makes calls, one
   E.CallsFit B listing each callee with its bound (a library callee's bound equal to its own
   stack, externals 0, indirect calls one assumed bound); bounds compose (own frame + largest
