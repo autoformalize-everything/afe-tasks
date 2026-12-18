@@ -43,8 +43,18 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
   exception on them (`Eval.lean`), so the lifter rejects them as it rejects other unsupported
   instructions.
   - Each becomes a `LowIR` operation whose meaning is the trusted semantics
-    (`arm64-semantics/Arm64/Trusted/ISA/Float.lean`, `SimdFp.lean`): evaluate by calling the
-    trusted definitions, under the FPCR the model fixes. Do not restate IEEE arithmetic.
+    (`arm64-semantics/Arm64/Trusted/ISA/Float.lean`, `SimdFp.lean`) under the FPCR the model
+    fixes: the lifter's soundness lemmas prove that the operation computes what the trusted
+    instruction does.
+  - **Keep upstream's package layering** (`arm64-semantics/lakefile.lean`'s module doc):
+    `prooflib-core` (`ProofLib/Core`, where `LowIR` and its evaluator live) depends only on
+    `asm-core` and stays ISA-agnostic, so it must not require `arm64` or import `Arm64.*`. So
+    the IR cannot call `Arm64.Trusted` from `prooflib-core`. Either give the FP operations an
+    ISA-agnostic meaning in `prooflib-core` (an IEEE-754 binary32/64 evaluator there, which the
+    lemmas in `prooflib-arm64` prove equal to the trusted definitions), or let the ISA layer
+    supply their meaning (for example an evaluator parameter or class that `prooflib-arm64`
+    instantiates with the trusted definitions). Choose the one that fits how `LowIR` and the
+    lifter are built, and say why in the PR. Do not change any package's dependencies.
   - The Lean lifter (`ProofLib/VDec/Lift/FnLift.lean`) lifts them, with a soundness lemma for
     each like `liftFnInst_simdTwoRegMisc_sound` (`FnSimdSound.lean`), so that `checkFnDecompiled`
     certifies them. No `sorry`, no new axiom.
