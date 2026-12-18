@@ -1,0 +1,33 @@
+{
+  "at": 1797562583.561251,
+  "lock_tip": "d57a396d685a011ffbb02d4858ead9aaeff386a2",
+  "status": {
+    "author": "imlvts/corey-sol2",
+    "epoch": 6,
+    "last": {
+      "at": "2026-12-18T02:55:55Z",
+      "by": "admin",
+      "epoch": 6,
+      "merged_sha": "8529aa6b916255bd3007d39e5960ddca962dbbbf",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/witnesses/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "8529aa6b916255bd3007d39e5960ddca962dbbbf",
+      "number": 212,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "8b62dca665a82f1a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/212"
+    },
+    "rounds": 2,
+    "strikes": 0,
+    "task": "libpng/proofs/witnesses",
+    "v": 1
+  },
+  "task": "libpng/proofs/witnesses"
+}
