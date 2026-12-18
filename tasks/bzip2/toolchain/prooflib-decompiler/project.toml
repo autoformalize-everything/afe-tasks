@@ -1,0 +1,36 @@
+# The prooflib-decompiler engine task's project: it works in our fork of code-verification, not
+# in afe-oss, so it has its own project.toml (the nearest one applies). The task is TASK.md.
+repo = "autoformalize-everything/code-verification"
+base = "afe"
+image = "afe-bzip2-prooflib:dev"
+# Copy the image's prebuilt engine (Lake builds at the base commit) and its Cargo registry, so an
+# attempt rebuilds only what it changes.
+prepare = ["sh", "afe/seed.sh"]
+max_failures = 7
+
+review_prompt = """
+This task extends the V2 decompiler of code-verification (our fork, branch afe) with scalar
+floating point (scvtf/ucvtf, fcvt, fadd/fsub/fmul/fdiv) and 32-bit views of stack addresses, so
+that libbz2's sendMTFValues and generateMTFValues decompile (fixture afe/bzip2). The work is meant
+to go upstream. Run the verify command yourself (afe/check.sh, cargo test -p arm64-decompile,
+lake build and lake build VDec in arm64-semantics/ProofLib/Arm64). Judge:
+- nothing under arm64-semantics/Arm64/ changed (the ISA model and the trusted base);
+- each new LowIR operation means what the trusted ISA semantics (Float.lean, SimdFp.lean) says,
+  by calling it, not a restatement; the lifter's soundness lemmas are proved (no sorry, no new
+  axiom: check with #print axioms on the new lemmas and on a fixture certificate);
+- the Rust emission and the Lean lifter agree, and the additions are general (every form the
+  ISA decodes for those instructions), each with a test;
+- the 32-bit stack-address view is sound and general, not special-cased to one instruction;
+- the 61 existing functions regenerate as committed, or every change is explained in
+  afe/README.md; the two new functions have decompile.toml as --inspect writes it;
+- the code follows upstream's conventions, the READMEs say what V2 lifts now, and afe/README.md
+  lists each change from upstream.
+"""
+
+[agent.work]
+model = "opus-5.5"
+effort = "max"
+
+[agent.review]
+model = "opus-5.5"
+effort = "high"

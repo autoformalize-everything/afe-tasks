@@ -1,0 +1,12 @@
+# The V2 decompiler lifts scalar floating point and 32-bit views of stack addresses, so that
+# sendMTFValues and generateMTFValues decompile; in our fork of code-verification, written to go
+# upstream (the user's decision, 2026-12-18). Setup work, counted in the trial's
+# interventions.toml by the follow-up task that moves the track's pin.
+priority = 83
+deps = ["bzip2/toolchain/prooflib-upgrade"]
+paths = [
+  "afe/*",
+  "arm64-semantics/ProofLib/*",
+  "arm64-semantics/tools/*",
+]
+verify = ["sh", "-c", "afe/check.sh && test -e afe/bzip2/fn/sendMTFValues/Decomp.lean -o -d afe/bzip2/fn/sendMTFValues/Decomp && test -e afe/bzip2/fn/generateMTFValues/Decomp.lean -o -d afe/bzip2/fn/generateMTFValues/Decomp && cd arm64-semantics/tools && CARGO_HOME=$HOME/.cargo-afe cargo test --offline --locked -p arm64-decompile && cd ../ProofLib/Arm64 && lake build && lake build VDec"]
