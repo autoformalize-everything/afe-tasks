@@ -21,8 +21,11 @@ yourself. Judge:
   conclusions are unchanged;
 - the stack: alloca past E.stack stops with Stop.stack (not Stop.ub), within it always gets a
   legal address, possibly a dead frame's; every function a record runs has a <f>_stack theorem
-  with a numeral bound and no other hypothesis, its Example shows the bound is tight, records
-  carry stack = X and check_task.py checks it;
+  with a numeral bound and no other hypothesis but, for a function that makes calls, one
+  E.CallsFit B listing each callee with its bound (a library callee's bound equal to its own
+  stack, externals 0, indirect calls one assumed bound); bounds compose (own frame + largest
+  callee bound), and a caller of a function with a nonzero bound can state its bound; its
+  Example shows the bound is tight, records carry stack = X and check_task.py checks it;
 - every theorem that uses a quirk states it, its record lists it, check_task.py enforces both
   directions, and the case the quirk lets through (the dead owner's address equal to the
   stream's) has its own lemma;
