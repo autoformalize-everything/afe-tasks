@@ -1,0 +1,33 @@
+{
+  "at": 1797556267.1389349,
+  "lock_tip": "9fd5ff550d87d5ef75eef777d2cdf70aad47b946",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-18T01:10:32Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "16109f1126223514e75d2c6f5d5a1dad56619cac",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/decoder-diff/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "16109f1126223514e75d2c6f5d5a1dad56619cac",
+      "number": 207,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "f6579ba19555de86",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/207"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/fuzz/decoder-diff",
+    "v": 1
+  },
+  "task": "libpng/fuzz/decoder-diff"
+}
