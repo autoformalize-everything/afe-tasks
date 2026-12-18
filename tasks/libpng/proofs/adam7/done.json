@@ -1,0 +1,33 @@
+{
+  "at": 1797575705.4077508,
+  "lock_tip": "e1c2be7d4eaf393a18eecb213c38683f43ef5caa",
+  "status": {
+    "author": "imlvts/corey-sol2",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-18T06:34:38Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "81ffa9a02426565804ffaceec9014d7890026d25",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/proofs/adam7/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "81ffa9a02426565804ffaceec9014d7890026d25",
+      "number": 211,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "967cf52f13e27bf7",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/211"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "libpng/proofs/adam7",
+    "v": 1
+  },
+  "task": "libpng/proofs/adam7"
+}
