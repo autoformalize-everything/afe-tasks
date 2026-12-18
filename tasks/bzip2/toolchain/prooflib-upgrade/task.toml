@@ -1,0 +1,12 @@
+# The prooflib track moves to code-verification d0650dd (Lean 4.36), from our fork
+# autoformalize-everything/code-verification, before the decompiler work on that fork (the
+# user's decision, 2026-12-18). Setup work, counted in trial/interventions.toml.
+priority = 84
+paths = [
+  "projects/bzip2/prooflib/*",
+  "projects/bzip2/trial/toolchains.md",
+  "projects/bzip2/trial/interventions.toml",
+  "projects/bzip2/trial/setup/prooflib.md",
+  "images/bzip2-prooflib/Dockerfile",
+]
+verify = ["sh", "-c", "cd projects/bzip2/prooflib && ./verify.sh -j 4 && for d in fn/*/; do f=$(basename $d); [ -e fn/$f/Decomp.lean ] || [ -d fn/$f/Decomp ] || continue; python3 scripts/prooflib.py regen-check $f || exit 1; done"]

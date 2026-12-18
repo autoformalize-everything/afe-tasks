@@ -1,0 +1,32 @@
+# The prooflib-upgrade setup task's project: image and review prompt are project-level in
+# afe-fleet, so this task has its own project.toml (the nearest one applies). The task is TASK.md.
+# The image is the one built at the new pin; it becomes afe-bzip2-prooflib:dev once this merges.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-prooflib:cv-d0650dd"
+prepare = ["sh", "-c", "cd projects/bzip2/prooflib && scripts/use-image-packages.sh"]
+max_failures = 7
+
+review_prompt = """
+This task moves the bzip2 trial's prooflib track (projects/bzip2/prooflib/) from
+code-verification 72cffaef (Lean 4.35) to d0650dd (Lean 4.36), taken from our fork
+autoformalize-everything/code-verification. Run `cd projects/bzip2/prooflib && ./verify.sh -j 4`
+yourself, and `python3 scripts/prooflib.py regen-check <f>` for a few functions. Judge:
+- every results record keeps its level, and every L1+ theorem's statement means what it meant
+  before: compare the old and new statements of each (git diff of fn/*/ and results/), and look
+  for added hypotheses, weakened conclusions or a narrower spec;
+- the atoms and Decomp files are regenerated from the unchanged pinned objects (objects/SHA256SUMS
+  unchanged), and regen-check still compares them;
+- check-task.sh checks no less than before (axiom allow-list, statement checks, regeneration);
+- nothing in the engine or the image changed, and the pin is d0650dd everywhere;
+- the blocked records describe what the new decompiler does, and AGENTS.md's recipes and names
+  match the new engine.
+"""
+
+[agent.work]
+model = "opus-5.5"
+effort = "max"
+
+[agent.review]
+model = "opus-5.5"
+effort = "high"
