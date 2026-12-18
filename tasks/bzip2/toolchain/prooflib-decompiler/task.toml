@@ -5,8 +5,7 @@
 priority = 83
 deps = ["bzip2/toolchain/prooflib-upgrade"]
 paths = [
-  "afe/*",
   "arm64-semantics/ProofLib/*",
   "arm64-semantics/tools/*",
 ]
-verify = ["sh", "-c", "afe/check.sh && test -e afe/bzip2/fn/sendMTFValues/Decomp.lean -o -d afe/bzip2/fn/sendMTFValues/Decomp && test -e afe/bzip2/fn/generateMTFValues/Decomp.lean -o -d afe/bzip2/fn/generateMTFValues/Decomp && cd arm64-semantics/tools && CARGO_HOME=$HOME/.cargo-afe cargo test --offline --locked -p arm64-decompile && cd ../ProofLib/Arm64 && lake build && lake build VDec"]
+verify = ["sh", "-c", "sh $HOME/afe-oss/projects/bzip2/prooflib/scripts/engine-check.sh $PWD sendMTFValues generateMTFValues && cd arm64-semantics/tools && CARGO_HOME=$HOME/.cargo-engine cargo test --offline --locked -p arm64-decompile && cd ../ProofLib/Arm64 && lake build && lake build VDec"]

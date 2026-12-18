@@ -1,19 +1,24 @@
 # Engine: scalar floating point and 32-bit stack addresses in the V2 decompiler
 
 This is engine work for the bzip2 verification trial's `prooflib` track, done in our fork of
-Google DeepMind's code-verification (`autoformalize-everything/code-verification`, branch `afe`:
-upstream's `d0650dd` plus `afe/`). Read `afe/README.md` first, then upstream's `CONTRIBUTING.md`,
+Google DeepMind's code-verification (`autoformalize-everything/code-verification`, branch `afe`,
+which is upstream's `d0650dd`). Read upstream's `CONTRIBUTING.md`,
 `arm64-semantics/tools/arm64-decompile/README.md`, `arm64-semantics/ProofLib/VDec/V2/README.md`
-and `COOKBOOK.md`, and the `AGENT_MEMORY.md` files they point to. The change should be one
-upstream could take: follow its conventions, keep the trusted base as it is, and make each
-addition general (the instruction class, not the bytes libbz2 happens to contain).
+and `COOKBOOK.md`, and the `AGENT_MEMORY.md` files they point to. The change is meant to go
+upstream as it is: follow upstream's conventions, keep the trusted base as it is, make each
+addition general (the instruction class, not the bytes libbz2 happens to contain), and put
+nothing about bzip2 or our trial in the repository.
+
+The track lives in `autoformalize-everything/afe-oss`, `projects/bzip2/prooflib` (read its
+`README.md` and `AGENTS.md`). The setup step clones it to `$HOME/afe-oss`, outside this checkout;
+its `scripts/engine-check.sh` checks an engine checkout against the track. Do not commit to it.
 
 Two of libbz2's functions do not decompile with `arm64-decompile --v2`, so the track cannot state
 anything about them (their records in afe-oss `projects/bzip2/prooflib/results/` explain):
 
-- **`sendMTFValues`** (`compress.c`, atom `sendMTFValues` in `afe/bzip2/Bzip2ProofLib/Atoms/
-  Compress.lean`) stops at `+0x280`, `scvtf s1, s1` (`0x5e21d821`): `unsupported leaf instruction`.
-  It is in the verbosity-3 report of `compress.c:302-306`,
+- **`sendMTFValues`** (`compress.c`, atom `sendMTFValues` in the track's
+  `Bzip2ProofLib/Atoms/Compress.lean`) stops at `+0x280`, `scvtf s1, s1` (`0x5e21d821`):
+  `unsupported leaf instruction`. It is in the verbosity-3 report of `compress.c:302-306`,
   `(100.0 * (float)aFreq) / (float)(s->nMTF)`, passed to `fprintf` as a `double`. The report
   needs `scvtf` (from a general register, `scvtf s0, w26` at `+0x268`, which lifts today, and the
   SIMD-scalar form from an FP register, `scvtf s1, s1`), `fcvt`, `fmul` and `fdiv`
@@ -51,20 +56,20 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
 - **Tests,** where the engine tests what it already lifts: the Rust unit tests of
   `arm64-decompile` (instruction encodings and lifting), and the Lean tests of the lifter if it
   has any (find them). Each new instruction form has a test.
-- **The fixture.** Add `afe/bzip2/fn/sendMTFValues` and `afe/bzip2/fn/generateMTFValues`. Write
-  `decompile.toml` the way the track does, from `arm64-decompile --inspect` (see afe-oss
-  `projects/bzip2/prooflib/scripts/prooflib.py`, `init`; compare a caller such as
-  `fn/BZ2_compressBlock/decompile.toml`). Write their blocks with
-  `afe/bzip2/regen.py --tool ... --update sendMTFValues generateMTFValues`.
-  - The other 61 functions' blocks must regenerate as committed. If the change alters some
-    function's blocks, that is allowed only if it is part of the change (for example a
-    function that loads an FP value now lifted another way): commit the new blocks and say in
-    `afe/README.md` which functions changed and why.
-  - The two new functions should not need new configuration fields beyond what `--inspect`
-    writes: if they do, document the fields in the decompiler's README.
+- **The check against libbz2.** `sh $HOME/afe-oss/projects/bzip2/prooflib/scripts/engine-check.sh
+  $PWD sendMTFValues generateMTFValues` (read the script) builds this checkout's decompiler,
+  regenerates the blocks of the 61 functions that decompile today and compares them with the
+  track's, writes the two new functions' configuration (`prooflib.py init`, from
+  `arm64-decompile --inspect`) and blocks, and builds the track against this checkout: every
+  certificate and every proof.
+  - The 61 functions' blocks must regenerate as committed, and the track's proofs must still
+    check. If the change alters some function's blocks as part of the change (for example a
+    function that loads an FP value now lifted another way), say which and why in your summary
+    and the PR: the track's follow-up task regenerates them.
+  - The two new functions should not need configuration beyond what `--inspect` writes: if
+    they do, the decompiler should infer it, or its README should document the field.
 - **Documentation.** `arm64-decompile/README.md` and V2's README and COOKBOOK: what V2 lifts now.
-  `afe/README.md`: a row in "Changes from upstream" per change, with what it touches, so it can
-  be sent upstream as is.
+  The PR description lists each change with what it touches, so it can go upstream as is.
 
 ## Not in this task
 
@@ -77,14 +82,15 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
 
 ## Done when
 
-- `afe/check.sh` passes in the image: `arm64-decompile` builds, all 63 functions regenerate as
-  committed, and the fixture's certificates check.
+- `engine-check.sh` as above passes in the image: the decompiler builds, the 61 functions
+  regenerate as committed, the two new ones decompile, and the track builds against this
+  checkout.
 - `cargo test --offline --locked -p arm64-decompile` passes (in `arm64-semantics/tools`, with
-  `CARGO_HOME=$HOME/.cargo-afe` in the image, as `afe/check.sh` sets it).
+  `CARGO_HOME=$HOME/.cargo-engine` in the image, as `engine-check.sh` sets it).
 - `lake build` and `lake build VDec` pass in `arm64-semantics/ProofLib/Arm64`.
 
 ## Files
 
-This task may add and change only (`*` crosses directories): `afe/*`,
-`arm64-semantics/ProofLib/*`, `arm64-semantics/tools/*`. Not `arm64-semantics/Arm64/*` (the ISA
+This task may add and change only (`*` crosses directories): `arm64-semantics/ProofLib/*`,
+`arm64-semantics/tools/*`. Not `arm64-semantics/Arm64/*` (the ISA
 model and the trusted base).
