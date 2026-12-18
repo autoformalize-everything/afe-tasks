@@ -86,7 +86,10 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
   - The two new functions should not need configuration beyond what `--inspect` writes: if
     they do, the decompiler should infer it, or its README should document the field.
 - **Documentation.** `arm64-decompile/README.md` and V2's README and COOKBOOK: what V2 lifts now.
-  The PR description lists each change with what it touches, so it can go upstream as is.
+  Write a PR description to `out/pr-description.md`: each change with what it touches, with
+  nothing about bzip2 or the trial, so it can go upstream as is. The runner writes the PR's own
+  body and you cannot edit the PR, so the maintainer copies the file into it; a review judges
+  the file of the attempt under review, not the PR body.
 
 ## Not in this task
 
