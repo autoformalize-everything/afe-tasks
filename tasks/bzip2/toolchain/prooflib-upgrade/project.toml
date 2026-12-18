@@ -4,7 +4,8 @@
 repo = "autoformalize-everything/afe-oss"
 base = "master"
 image = "afe-bzip2-prooflib:cv-d0650dd"
-prepare = ["sh", "-c", "cd projects/bzip2/prooflib && scripts/use-image-packages.sh"]
+# Not scripts/use-image-packages.sh: on master it checks for the old pin, which this task moves.
+prepare = ["sh", "-c", "cd projects/bzip2/prooflib && mkdir -p vendor && ln -sfn /opt/code-verification vendor/code-verification"]
 max_failures = 7
 
 review_prompt = """
