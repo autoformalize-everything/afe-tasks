@@ -20,8 +20,9 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
   `Bzip2ProofLib/Atoms/Compress.lean`) stops at `+0x280`, `scvtf s1, s1` (`0x5e21d821`):
   `unsupported leaf instruction`. It is in the verbosity-3 report of `compress.c:302-306`,
   `(100.0 * (float)aFreq) / (float)(s->nMTF)`, passed to `fprintf` as a `double`. The report
-  needs `scvtf` (from a general register, `scvtf s0, w26` at `+0x268`, which lifts today, and the
-  SIMD-scalar form from an FP register, `scvtf s1, s1`), `fcvt`, `fmul` and `fdiv`
+  needs `scvtf` (from a general register, `scvtf s0, w26` at `+0x268`, which the trusted ISA
+  decodes but V2 does not lift yet: a minimal fixture fails with `unsupported fmovGprVec`; and
+  the SIMD-scalar form from an FP register, `scvtf s1, s1`), `fcvt`, `fmul` and `fdiv`
   (`+0x298..+0x2a8`). It also needs `d8`, which clang saves in the frame and loads `100.0` into
   on the main path (`fmov d8, x10` at `+0x164`, which lifts today), and the `double` argument of a
   variadic call in `v0`. Pruning the report's block (`--unreachable-block 28`) is not the fix:
@@ -34,9 +35,13 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
 ## What to do
 
 - **Scalar floating point in V2.** Lift the scalar FP instructions above in every form the
-  trusted ISA decodes for them: `scvtf` and `ucvtf` (from W/X registers and the SIMD-scalar form,
-  single and double), `fcvt` (between single and double), `fmul`, `fdiv`, and with them `fadd`
-  and `fsub` (the same encoding class), and whatever else that class needs to lift consistently.
+  trusted semantics executes, single and double precision: `scvtf` and `ucvtf` (from W/X
+  registers and the SIMD-scalar form), `fcvt` (between single and double), `fmul`, `fdiv`, and
+  with them `fadd` and `fsub` (the same encoding class), and whatever else that class needs to
+  lift consistently. Half precision is out: the trusted decoder accepts the FP16 forms of
+  `fadd`/`fsub`/`fmul`/`fdiv` (`fpDataProc2`, `ftype = 3`) but the trusted evaluator raises an
+  exception on them (`Eval.lean`), so the lifter rejects them as it rejects other unsupported
+  instructions.
   - Each becomes a `LowIR` operation whose meaning is the trusted semantics
     (`arm64-semantics/Arm64/Trusted/ISA/Float.lean`, `SimdFp.lean`): evaluate by calling the
     trusted definitions, under the FPCR the model fixes. Do not restate IEEE arithmetic.
@@ -48,7 +53,9 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
   - V2's weakest preconditions and tactics step them (`wp_step`, `wp_steps`) like the other
     pure operations.
   - A callee-saved FP register (`d8`..`d15`) saved and restored in the frame, and an FP
-    argument of a variadic call (`fprintf` with a `double`), work in V2.
+    argument of a variadic call (`fprintf` with a `double`), work in V2. The track's `init`
+    keeps the FP counts the decompiler infers for an external callee (`fprintf`:
+    `[8, 0, 1, 0]`); check that `sendMTFValues`' blocks pass `v0` to that call.
 - **32-bit views of stack addresses.** The lifter can materialize the low 32 bits of a stack
   address, and the result of a 32-bit operation on one, soundly: the certificate relates it to
   the concrete stack pointer. Make it general (any 32-bit operation the lifter handles on 64-bit
