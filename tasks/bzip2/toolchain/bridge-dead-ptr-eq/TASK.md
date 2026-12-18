@@ -24,8 +24,8 @@ theorem states when it needs it.
   theorem quantifies over like the rest of `Env`. Strict when `false`.
 - With `E.cmpDead = true`, `ptrEq` and `ptrNe` accept a pointer into an object whose lifetime
   ended and compare addresses: the address of `.mem b o` is its object's address plus `o`, as
-  `ptrtoint` computes it (but without `ptrtoint`'s other checks). A dead pointer is unequal to null and to a function pointer. Two pointers that
-  are both usable compare as today (by provenance and offset), whatever the flag.
+  `ptrtoint` computes it (but without `ptrtoint`'s other checks). A dead pointer is unequal to
+  null and to a function pointer.
 - Everything else stays UB on a dead pointer whatever the flag: a relational comparison,
   `ptrtoint`, a dereference, arithmetic, a call, `free`, an argument of an external function.
   A pointer without provenance or an invalid one (changed in place) stays UB in every use but
@@ -49,8 +49,9 @@ theorem states when it needs it.
 The flag only turns UB into a result, so every existing theorem, which already excludes that
 UB, must still hold for both values of the flag. The layout change may need a theorem's proof
 to change where it used the bump layout's addresses (`ptrtoint`, the difference of two
-pointers into one object): its statement and level stay as they are. Do not add `E.cmpDead = false` to any of them.
-If one breaks, the theorem quantified over the flag in a way it should not: fix the proof.
+pointers into one object): its statement and level stay as they are. Do not add
+`E.cmpDead = false` to any of them. If one breaks, the theorem quantified over the flag in a
+way it should not: fix the proof.
 
 ## The theorems
 
