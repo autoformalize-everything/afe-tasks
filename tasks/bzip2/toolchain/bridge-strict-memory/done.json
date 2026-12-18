@@ -1,0 +1,33 @@
+{
+  "at": 1797583024.5334485,
+  "lock_tip": "91967f675cfcf63a71962cdfc95c6e93bb5eb136",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 13,
+    "last": {
+      "at": "2026-12-18T08:36:35Z",
+      "by": "admin",
+      "epoch": 13,
+      "merged_sha": "d86ab5f67beca87cd3f7ddc8d8d10f450b514af5",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "d86ab5f67beca87cd3f7ddc8d8d10f450b514af5",
+      "number": 209,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "e3c8c9ec6aea4e60",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/209"
+    },
+    "rounds": 3,
+    "strikes": 0,
+    "task": "bzip2/toolchain/bridge-strict-memory",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/bridge-strict-memory"
+}
