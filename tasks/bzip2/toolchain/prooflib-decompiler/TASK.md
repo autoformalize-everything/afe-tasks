@@ -71,11 +71,9 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
   the concrete stack pointer. Make it general, not the one `sub`: within a block, every
   instruction the lifter handles that reads only the low bits of a register (a W operand, an
   extended-register operand, a W-source DUP or INS, an SXTW/UXTB-style alias) works when the
-  register holds a stack address, through one shared reader. **The scope stops at block
-  joins:** a low word of a stack address that reaches a block parameter, where V2 needs a
-  full-width value, may stay unsupported; then the lifter fails with an error that says so,
-  and V2's README lists it as a limit. Support it only if it falls out of the design at no
-  extra cost.
+  register holds a stack address, through one shared reader, including across block joins.
+  Gaps found after that which only need one more instruction routed through the shared reader
+  are follow-ups: list them in V2's README as limits, not in this task.
 - **Tests,** where the engine tests what it already lifts: the Rust unit tests of
   `arm64-decompile` (instruction encodings and lifting), and the Lean tests of the lifter if it
   has any (find them). Each new instruction form has a test.
