@@ -1,0 +1,34 @@
+{
+  "at": 1797906393.3105748,
+  "lock_tip": "7caf81a932188977959871955fc615d73a1f9687",
+  "status": {
+    "author": "imlvts/corey-sol3",
+    "epoch": 110,
+    "failed_at": "2026-12-20T06:22:39Z",
+    "last": {
+      "at": "2026-12-22T02:26:04Z",
+      "by": "admin",
+      "epoch": 110,
+      "merged_sha": "7e0586e3b750c9aa4a59674383ef820a83515512",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/code-verification.git",
+      "gh_user": "imlvts",
+      "head_sha": "7e0586e3b750c9aa4a59674383ef820a83515512",
+      "number": 2,
+      "repo": "autoformalize-everything/code-verification",
+      "spec": "009ba6cdf223baeb",
+      "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
+    },
+    "rounds": 29,
+    "strikes": 7,
+    "task": "bzip2/toolchain/prooflib-decompiler",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/prooflib-decompiler"
+}
