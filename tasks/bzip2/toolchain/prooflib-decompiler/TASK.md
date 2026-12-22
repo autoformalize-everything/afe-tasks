@@ -66,10 +66,23 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
     argument of a variadic call (`fprintf` with a `double`), work in V2. The track's `init`
     keeps the FP counts the decompiler infers for an external callee (`fprintf`:
     `[8, 0, 1, 0]`); check that `sendMTFValues`' blocks pass `v0` to that call.
+  - **Optional FP operands only at variadic calls.** Where some calls of one variadic callee
+    pass an FP argument and others do not (`fprintf` with and without a `double`), the calls
+    that do not may pass an undefined value in its place, and that must not make the caller
+    take the register as an input. Limit this to calls of a callee that is variadic: a known
+    variadic external (`fprintf`, `printf` and their kind) or one declared so in the
+    configuration. Every other call, whatever kind it is (direct, tail, sibling, indirect, or
+    one whose signature comes from `--call-sig` or from inferring a callee in the same file),
+    keeps the FP operands of its signature required, exactly as the engine did before this
+    change, with a test for each kind.
 - **32-bit views of stack addresses.** The lifter can materialize the low 32 bits of a stack
   address, and the result of a 32-bit operation on one, soundly: the certificate relates it to
-  the concrete stack pointer. Make it general (any 32-bit operation the lifter handles on 64-bit
-  values), not the one `sub`.
+  the concrete stack pointer. Make it general, not the one `sub`: within a block, every
+  instruction the lifter handles that reads only the low bits of a register (a W operand, an
+  extended-register operand, a W-source DUP or INS, an SXTW/UXTB-style alias) works when the
+  register holds a stack address, through one shared reader, including across block joins.
+  Gaps found after that which only need one more instruction routed through the shared reader
+  are follow-ups: list them in V2's README as limits, not in this task.
 - **Tests,** where the engine tests what it already lifts: the Rust unit tests of
   `arm64-decompile` (instruction encodings and lifting), and the Lean tests of the lifter if it
   has any (find them). Each new instruction form has a test.
@@ -88,8 +101,8 @@ anything about them (their records in afe-oss `projects/bzip2/prooflib/results/`
 - **Documentation.** `arm64-decompile/README.md` and V2's README and COOKBOOK: what V2 lifts now.
   Write a PR description to `out/pr-description.md`: each change with what it touches, with
   nothing about bzip2 or the trial, so it can go upstream as is. The runner writes the PR's own
-  body and you cannot edit the PR, so the maintainer copies the file into it; a review judges
-  the file of the attempt under review, not the PR body.
+  body and you cannot edit the PR, so the maintainer copies the file into it after each
+  attempt. A review reads it in the PR body (reviews do not see `out/`).
 
 ## Not in this task
 

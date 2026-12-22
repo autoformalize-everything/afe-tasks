@@ -23,7 +23,12 @@ arm64-decompile, lake build and lake build VDec in arm64-semantics/ProofLib/Arm6
   axiom: check with #print axioms on the new lemmas and on a fixture certificate);
 - the Rust emission and the Lean lifter agree, and the additions are general (every form the
   ISA decodes for those instructions), each with a test;
-- the 32-bit stack-address view is sound and general, not special-cased to one instruction;
+- the 32-bit stack-address view is sound and general: instructions that read only a
+  register's low bits go through one shared reader. If you find another instruction that
+  fails on a stack address and the fix is only routing it through that reader, list it as a
+  follow-up in your review and do not request changes for it alone. Unsoundness, and wrong
+  results (a dropped or wrong argument, an ABI that disagrees between --inspect and the lifted
+  code), are reasons to request changes;
 - the track's 61 functions regenerate as committed (or each change is explained) and its
   proofs still check; the two new functions decompile with the configuration --inspect writes;
 - the code follows upstream's conventions, nothing about bzip2 or the trial is in the
