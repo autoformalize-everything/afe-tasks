@@ -1,4 +1,4 @@
 priority = 40
-deps = ["bzip2/verify/bridge/BZ2_bz__AssertH__fail", "bzip2/verify/bridge/BZ2_hbCreateDecodeTables", "bzip2/verify/bridge/BZ2_indexIntoF", "bzip2/verify/bridge/makeMaps_d"]
+deps = ["bzip2/verify/bridge/BZ2_bz__AssertH__fail", "bzip2/verify/bridge/BZ2_hbCreateDecodeTables", "bzip2/verify/bridge/BZ2_indexIntoF", "bzip2/verify/bridge/makeMaps_d", "bzip2/bridge-decompress/helpers", "bzip2/bridge-decompress/state", "bzip2/bridge-decompress/header", "bzip2/bridge-decompress/tables", "bzip2/bridge-decompress/symbols", "bzip2/bridge-decompress/output"]
 paths = ["projects/bzip2/bridge/fn/BZ2_decompress/*", "projects/bzip2/bridge/results/BZ2_decompress.toml"]
 verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_decompress"]
