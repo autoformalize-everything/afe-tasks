@@ -1,0 +1,34 @@
+{
+  "at": 1798181322.3487499,
+  "lock_tip": "5bf435a666f54b80aa832cfddd8d704532964652",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 3,
+    "failed_at": "2026-12-25T05:34:57Z",
+    "last": {
+      "at": "2026-12-25T06:48:05Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "0b2d46a11abed6ebcc7267a9cd9eb155349bbf7f",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/bridge-fuzz/e2",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "0b2d46a11abed6ebcc7267a9cd9eb155349bbf7f",
+      "number": 237,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "a5a1652324bd9046",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/237"
+    },
+    "rounds": 0,
+    "strikes": 1,
+    "task": "bzip2/toolchain/bridge-fuzz",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/bridge-fuzz"
+}
