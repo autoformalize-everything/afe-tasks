@@ -1,0 +1,9 @@
+# Turns separate function theorems into theorems about the library (the user's decision, 2026-12-25).
+priority = 87
+paths = [
+  "projects/bzip2/bridge/Bzip2/Bridge/Linked/*",
+  "projects/bzip2/bridge/tests/*",
+  "projects/bzip2/bridge/AGENTS.md",
+  "projects/bzip2/bridge/README.md",
+]
+verify = ["sh", "projects/bzip2/bridge/verify.sh"]

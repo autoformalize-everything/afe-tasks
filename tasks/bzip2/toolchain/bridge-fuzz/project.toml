@@ -1,0 +1,28 @@
+# Setup work for the bzip2 trial; image and review prompt are project-level in afe-fleet, so this
+# task has its own project.toml. The task is TASK.md.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-bridge:dev"
+prepare = ["sh", "projects/bzip2/tools/use-image-packages.sh"]
+max_failures = 5
+
+review_prompt = """
+This task fuzzes the bridge track's lifted Lean code against the C it was lifted from. Build and run
+the harnesses yourself. Judge:
+- the Lean side runs the committed lifted code through the committed semantics, not a copy, a
+  simplification or the Oracle;
+- every value both sides define is compared, and Stop.ub, Stop.stack and Stop.fuel in Lean are
+  findings, not skipped inputs;
+- the self-test really catches each planted mistake;
+- the README's throughput numbers are what you measure, roughly.
+Hold the change to TASK.md and nothing more: an idea beyond its "Scope" is a followup, not a reason
+for changes.
+"""
+
+[agent.work]
+model = "opus-5.6"
+effort = "high"
+
+[agent.review]
+model = "opus-5.6"
+effort = "high"

@@ -1,0 +1,4 @@
+priority = 40
+deps = ["bzip2/verify/bridge/BZ2_indexIntoF"]
+paths = ["projects/bzip2/bridge/fn/unRLE_obuf_to_output_SMALL/*", "projects/bzip2/bridge/results/unRLE_obuf_to_output_SMALL.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh unRLE_obuf_to_output_SMALL"]

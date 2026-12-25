@@ -1,0 +1,10 @@
+# The amd64 pilot: decides whether a decompiler is worth building.
+priority = 83
+deps = ["bzip2/toolchain/amd64-call-contract"]
+paths = [
+  "projects/bzip2/amd64/Bzip2Amd64/*",
+  "projects/bzip2/amd64/fn/BZ2_hbAssignCodes/*",
+  "projects/bzip2/amd64/results/BZ2_hbAssignCodes.toml",
+  "projects/bzip2/amd64/AGENTS.md",
+]
+verify = ["sh", "-c", "projects/bzip2/amd64/check-task.sh BZ2_hbAssignCodes && projects/bzip2/amd64/check-task.sh mmed3"]

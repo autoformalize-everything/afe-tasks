@@ -1,0 +1,29 @@
+# Setup work for the bzip2 trial; image and review prompt are project-level in afe-fleet, so this
+# task has its own project.toml. The task is TASK.md.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-amd64:dev"
+prepare = ["sh", "projects/bzip2/amd64/scripts/use-image-packages.sh"]
+max_failures = 5
+
+review_prompt = """
+This task gives the amd64 track its call contract: what it means for x86-64 machine code to be a
+correct System V function call. Run projects/bzip2/amd64/tests/run-checks.sh and
+projects/bzip2/amd64/check-task.sh mmed3 yourself. Judge:
+- the contract is stated over the model's own execution, and its soundness is proved, not assumed;
+- it promises everything TASK.md lists, and is not vacuous: its hypotheses can be met together;
+- each hypothesis is one a real caller in a Linux process meets, and is explained in words;
+- the mmed3 theorem is about the bytes in fn/mmed3/Code.lean and assumes nothing about the unused
+  high bits of its arguments;
+- Check.lean refuses a level above L0 whose theorem does not use the contract.
+Hold the change to TASK.md and nothing more: an idea beyond its "Scope" is a followup, not a reason
+for changes.
+"""
+
+[agent.work]
+model = "opus-5.6"
+effort = "high"
+
+[agent.review]
+model = "opus-5.6"
+effort = "high"
