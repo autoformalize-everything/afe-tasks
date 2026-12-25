@@ -1,0 +1,33 @@
+{
+  "at": 1798177226.931973,
+  "lock_tip": "f0db2c4822138d652b56f1608ad0a4b2a7837ab1",
+  "status": {
+    "author": "imlvts/corey-trial2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-25T05:39:58Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "d9a94c630bbc12503a7363985acee792d8d1ce02",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/bz_config_ok/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "d9a94c630bbc12503a7363985acee792d8d1ce02",
+      "number": 227,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "7848ffc1961fb034",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/227"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/bz_config_ok",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/bz_config_ok"
+}
