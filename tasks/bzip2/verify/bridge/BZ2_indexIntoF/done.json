@@ -1,0 +1,33 @@
+{
+  "at": 1798177775.9487765,
+  "lock_tip": "95a56c3bf259d18e11d768ffe02e04f0b321033e",
+  "status": {
+    "author": "imlvts/corey-sol1",
+    "epoch": 6,
+    "last": {
+      "at": "2026-12-25T05:49:06Z",
+      "by": "admin",
+      "epoch": 6,
+      "merged_sha": "80120748ade42a25f8d676dd79e4683139e8d537",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "80120748ade42a25f8d676dd79e4683139e8d537",
+      "number": 226,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "2b0e0c2be6734c2a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/226"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/BZ2_indexIntoF",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/BZ2_indexIntoF"
+}
