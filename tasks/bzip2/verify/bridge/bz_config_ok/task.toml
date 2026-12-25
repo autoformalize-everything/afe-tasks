@@ -1,0 +1,4 @@
+priority = 80
+deps = []
+paths = ["projects/bzip2/bridge/fn/bz_config_ok/*", "projects/bzip2/bridge/results/bz_config_ok.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh bz_config_ok"]

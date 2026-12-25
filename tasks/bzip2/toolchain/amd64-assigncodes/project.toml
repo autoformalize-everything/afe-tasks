@@ -1,0 +1,26 @@
+# Setup work for the bzip2 trial; image and review prompt are project-level in afe-fleet, so this
+# task has its own project.toml. The task is TASK.md.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-amd64:dev"
+prepare = ["sh", "projects/bzip2/amd64/scripts/use-image-packages.sh"]
+max_failures = 5
+
+review_prompt = """
+This task proves BZ2_hbAssignCodes on the amd64 track with the call contract. Run
+projects/bzip2/amd64/check-task.sh BZ2_hbAssignCodes yourself. Judge:
+- the theorem is about the bytes in fn/BZ2_hbAssignCodes/Code.lean and the Oracle function itself;
+- its preconditions are in the record, in words, and the library's caller (sendMTFValues) meets them;
+- the instruction rules are general in registers, addresses and values, not made for this function;
+- the measurements in the record's notes are there and plausible.
+Hold the change to TASK.md and nothing more: an idea beyond its "Scope" is a followup, not a reason
+for changes.
+"""
+
+[agent.work]
+model = "opus-5.6"
+effort = "high"
+
+[agent.review]
+model = "opus-5.6"
+effort = "high"

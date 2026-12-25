@@ -1,0 +1,4 @@
+priority = 30
+deps = ["bzip2/verify/bridge/bz_config_ok", "bzip2/verify/bridge/default_bzalloc", "bzip2/verify/bridge/default_bzfree"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzDecompressInit/*", "projects/bzip2/bridge/results/BZ2_bzDecompressInit.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzDecompressInit"]

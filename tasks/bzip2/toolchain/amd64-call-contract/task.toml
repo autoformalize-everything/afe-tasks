@@ -1,0 +1,12 @@
+# Lets the amd64 track go above L0 (the user's decision, 2026-12-25).
+priority = 84
+paths = [
+  "projects/bzip2/amd64/Bzip2Amd64/*",
+  "projects/bzip2/amd64/fn/mmed3/*",
+  "projects/bzip2/amd64/results/mmed3.toml",
+  "projects/bzip2/amd64/Check.lean",
+  "projects/bzip2/amd64/check-task.sh",
+  "projects/bzip2/amd64/tests/*",
+  "projects/bzip2/amd64/AGENTS.md",
+]
+verify = ["sh", "-c", "projects/bzip2/amd64/check-task.sh mmed3 && projects/bzip2/amd64/tests/run-checks.sh"]

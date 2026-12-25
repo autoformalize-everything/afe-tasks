@@ -1,0 +1,9 @@
+# Evidence that the bridge's lifter and semantics are right (the user's decision, 2026-12-25).
+priority = 88
+paths = [
+  "projects/bzip2/bridge/fuzz/*",
+  "projects/bzip2/bridge/README.md",
+  "projects/bzip2/lakefile.toml",
+  "projects/bzip2/trial/bugs.toml",
+]
+verify = ["sh", "-c", "sh projects/bzip2/bridge/fuzz/build.sh && sh projects/bzip2/bridge/fuzz/self-test.sh"]

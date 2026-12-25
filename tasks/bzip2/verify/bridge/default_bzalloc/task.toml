@@ -1,0 +1,4 @@
+priority = 30
+deps = []
+paths = ["projects/bzip2/bridge/fn/default_bzalloc/*", "projects/bzip2/bridge/results/default_bzalloc.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh default_bzalloc"]
