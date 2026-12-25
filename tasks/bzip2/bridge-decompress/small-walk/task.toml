@@ -1,0 +1,6 @@
+# Small mode builds other links than the Oracle; this shows that they decode to the same bytes.
+priority = 89
+paths = [
+  "projects/bzip2/bridge/fn/BZ2_decompress/SmallWalk*.lean",
+]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/BZ2_decompress/SmallWalk.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress"]

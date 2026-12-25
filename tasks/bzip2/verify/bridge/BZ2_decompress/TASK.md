@@ -10,6 +10,25 @@ L4.
 
 Read `projects/bzip2/trial/CONTRACT.md` (sections 3 to 5 and 8) and `projects/bzip2/bridge/AGENTS.md` first.
 
+## What is left to do here
+
+The parts are proved by the tasks under `tasks/bzip2/bridge-decompress/`, in this function's directory:
+`State.lean` (the relation to the Oracle's state, the entry and the exit), `Header.lean`, `Tables.lean`,
+`Symbols.lean` (one theorem per label), `Output.lean` (the end of a block) and `SmallWalk.lean` (small
+mode's links give the Oracle's bytes). This task puts them together:
+
+1. every label's theorem into one about `Parser.go`, by induction on its fuel, and from it one about
+   `Parser.run`: show that its fuel is enough, so that its `needInput` always means the input ran out;
+2. the same for the lifted function, from its entry, with a fuel bound in terms of the input left and
+   `nblockMAX`, so `terminates = true`;
+3. `Spec.lean` with `Spec` and `entry_spec`, as `fn/unRLE_obuf_to_output_FAST/Spec.lean` has, so that
+   `BZ2_bzDecompress` can use it for a first call and for a resumed one;
+4. the results record: level, `uses`, preconditions. `Stack.lean`, from earlier attempts on this
+   task's PR, has the stack bound.
+
+A gap in one of the parts is reported as `spec_broken`, naming the part and the goal. An attempt that
+adds no new theorem reports `failure` and commits nothing: no commit that only rewords the record.
+
 ## Done when
 
 - `projects/bzip2/bridge/check-task.sh BZ2_decompress` passes.

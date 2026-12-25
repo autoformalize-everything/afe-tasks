@@ -1,0 +1,10 @@
+# The two callees BZ2_decompress cannot yet use in a linked proof.
+priority = 90
+paths = [
+  "projects/bzip2/bridge/fn/BZ2_indexIntoF/*",
+  "projects/bzip2/bridge/results/BZ2_indexIntoF.toml",
+  "projects/bzip2/bridge/Bzip2/Bridge/Linked/*",
+  "projects/bzip2/bridge/tests/LinkedSpecs.lean",
+  "projects/bzip2/bridge/README.md",
+]
+verify = ["sh", "projects/bzip2/bridge/verify.sh"]

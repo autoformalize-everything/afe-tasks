@@ -1,0 +1,6 @@
+# The state invariant and the interface every other part is stated with.
+priority = 90
+paths = [
+  "projects/bzip2/bridge/fn/BZ2_decompress/State*.lean",
+]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/BZ2_decompress/State.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress"]

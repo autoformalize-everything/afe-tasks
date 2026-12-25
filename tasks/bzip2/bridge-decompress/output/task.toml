@@ -1,0 +1,11 @@
+# The end of a block: cftab and the inverse transform
+priority = 88
+deps = [
+  "bzip2/bridge-decompress/helpers",
+  "bzip2/bridge-decompress/small-walk",
+  "bzip2/bridge-decompress/state",
+]
+paths = [
+  "projects/bzip2/bridge/fn/BZ2_decompress/Output*.lean",
+]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/BZ2_decompress/Output.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress"]
