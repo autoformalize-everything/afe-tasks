@@ -1,0 +1,33 @@
+{
+  "at": 1798173544.9176228,
+  "lock_tip": "d2c11780b93c904c5a1c8513bb900435c9256f5e",
+  "status": {
+    "author": "imlvts/corey-sol1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-25T04:38:37Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "b5ec23c59b496665b2620e0c67a794ddefa4470b",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/prooflib-engine-fp/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "b5ec23c59b496665b2620e0c67a794ddefa4470b",
+      "number": 222,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "915158f6a347031a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/222"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/toolchain/prooflib-engine-fp",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/prooflib-engine-fp"
+}
