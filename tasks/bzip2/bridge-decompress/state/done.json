@@ -1,0 +1,33 @@
+{
+  "at": 1798199620.4261458,
+  "lock_tip": "60eae2665e72eaada393c7d1598e2a6f6828fc95",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 19,
+    "last": {
+      "at": "2026-12-25T11:53:13Z",
+      "by": "admin",
+      "epoch": 19,
+      "merged_sha": "2acb32f575e315cad89995521ef7a41e1a2b9152",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-decompress/state/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "2acb32f575e315cad89995521ef7a41e1a2b9152",
+      "number": 239,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "f5224eb126edf388",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/239"
+    },
+    "rounds": 5,
+    "strikes": 0,
+    "task": "bzip2/bridge-decompress/state",
+    "v": 1
+  },
+  "task": "bzip2/bridge-decompress/state"
+}
