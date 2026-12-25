@@ -1,0 +1,34 @@
+{
+  "at": 1798217778.8312442,
+  "lock_tip": "ba7370e2150c5ff5abab4dd48e849cf407c74b24",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 27,
+    "failed_at": "2026-12-25T16:11:08Z",
+    "last": {
+      "at": "2026-12-25T16:55:51Z",
+      "by": "admin",
+      "epoch": 27,
+      "merged_sha": "b1ee8c2c9697d64af7cf32e0d90ed1e5a4917ef5",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-decompress/tables/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "b1ee8c2c9697d64af7cf32e0d90ed1e5a4917ef5",
+      "number": 242,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "41e2894f38dd5b5a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/242"
+    },
+    "rounds": 0,
+    "strikes": 1,
+    "task": "bzip2/bridge-decompress/tables",
+    "v": 1
+  },
+  "task": "bzip2/bridge-decompress/tables"
+}
