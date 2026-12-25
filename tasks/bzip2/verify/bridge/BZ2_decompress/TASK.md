@@ -26,6 +26,15 @@ mode's links give the Oracle's bytes). This task puts them together:
 4. the results record: level, `uses`, preconditions. `Stack.lean`, from earlier attempts on this
    task's PR, has the stack bound.
 
+**After an error.** For `dataError`, `dataErrorMagic` and `memError`, `Post` gives the return code
+and `Failed` (`State.lean`): the regions of the `DState` and the stream, the back pointer, the three
+workspace pointers (null or the allocated array), and a label's code in `s->state`, so never
+`BZ_X_OUTPUT`. `output_run` gives it too, and `Failed.save` carries it over the common exit. `Spec`
+must pass these facts on, with the frame, because `BZ2_bzBuffToBuffDecompress` calls
+`BZ2_bzDecompressEnd` after an error. `Spec` does not relate the other fields to the Oracle's state
+after an error, and says so: the caller may then only clean up, not decompress further. That is not
+a gap in the parts.
+
 A gap in one of the parts is reported as `spec_broken`, naming the part and the goal. An attempt that
 adds no new theorem reports `failure` and commits nothing: no commit that only rewords the record.
 
