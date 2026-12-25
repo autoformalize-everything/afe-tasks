@@ -1,0 +1,33 @@
+{
+  "at": 1798185140.9259398,
+  "lock_tip": "6c1927d52815c6b2a301e756c62f4997d840596f",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-25T07:51:52Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "ae41eaed5cc13dc16d4b3c860df48e655aa63815",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-decompress/small-walk/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "ae41eaed5cc13dc16d4b3c860df48e655aa63815",
+      "number": 240,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "27dab92a4cbbf027",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/240"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-decompress/small-walk",
+    "v": 1
+  },
+  "task": "bzip2/bridge-decompress/small-walk"
+}
