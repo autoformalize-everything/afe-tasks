@@ -1,0 +1,33 @@
+{
+  "at": 1798182913.455538,
+  "lock_tip": "b5fada035dc5d8257fd7de45c6809b1e1c5aa701",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 5,
+    "last": {
+      "at": "2026-12-25T07:14:39Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "ab6eac68169216475b3adb6762c236cf6b62320f",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/amd64-assigncodes/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "ab6eac68169216475b3adb6762c236cf6b62320f",
+      "number": 236,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "3141997e6c74b74f",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/236"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/toolchain/amd64-assigncodes",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/amd64-assigncodes"
+}
