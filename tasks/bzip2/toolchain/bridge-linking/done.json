@@ -1,0 +1,33 @@
+{
+  "at": 1798180798.3755472,
+  "lock_tip": "a9e6398c78f0ea99b04403daba8b1d2ee0506486",
+  "status": {
+    "author": "imlvts/corey-sol3",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-25T06:39:23Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "4406c00c0e654bcd105d254c767f6b9f2be5e42e",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/bridge-linking/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "4406c00c0e654bcd105d254c767f6b9f2be5e42e",
+      "number": 233,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "c79dc9de53101cc6",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/233"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/toolchain/bridge-linking",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/bridge-linking"
+}
