@@ -1,0 +1,33 @@
+{
+  "at": 1798179089.7474022,
+  "lock_tip": "7117f40d71a82638662b430c489d2ffd79adf0f2",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 5,
+    "last": {
+      "at": "2026-12-25T06:10:58Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "7b170d63bd646fa2f765756b49a50dc72892e239",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/toolchain/amd64-call-contract/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "7b170d63bd646fa2f765756b49a50dc72892e239",
+      "number": 232,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "382cd83e6256dcf9",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/232"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "bzip2/toolchain/amd64-call-contract",
+    "v": 1
+  },
+  "task": "bzip2/toolchain/amd64-call-contract"
+}
