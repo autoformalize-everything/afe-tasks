@@ -15,6 +15,12 @@
    for each, by the recipe in `AGENTS.md`, "Linking specifications", and added to
    `tests/LinkedSpecs.lean`. Add both to the README's list under "Linking proofs".
 
+3. `fn/makeMaps_d/Proof.lean`: wrap line 278, which is over the 100-character limit. Linking
+   `makeMaps_d` brings this file into the shared library, where `verify.sh` fails on the linter's
+   warning. Change only the line breaks: no statement, no proof step.
+
+The first attempt (afe-oss #241) did 1 and 2; continue from it.
+
 Other changes to those functions' proofs or levels are out of scope.
 
 ## Done when
