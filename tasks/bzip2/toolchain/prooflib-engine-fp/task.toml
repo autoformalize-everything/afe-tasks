@@ -1,0 +1,14 @@
+# The prooflib track moves to the fork commit that adds scalar floating point and 32-bit views
+# of stack addresses to the V2 decompiler (code-verification#2, task
+# bzip2/toolchain/prooflib-decompiler), and brings sendMTFValues and generateMTFValues to L0.
+# Setup work, counted in trial/interventions.toml.
+priority = 82
+deps = ["bzip2/toolchain/prooflib-decompiler"]
+paths = [
+  "projects/bzip2/prooflib/*",
+  "projects/bzip2/trial/toolchains.md",
+  "projects/bzip2/trial/interventions.toml",
+  "projects/bzip2/trial/setup/prooflib.md",
+  "images/bzip2-prooflib/Dockerfile",
+]
+verify = ["sh", "-c", "cd projects/bzip2/prooflib && ./verify.sh -j 4 && for d in fn/*/; do f=$(basename $d); [ -e fn/$f/Decomp.lean ] || [ -d fn/$f/Decomp ] || continue; python3 scripts/prooflib.py regen-check $f || exit 1; done"]
