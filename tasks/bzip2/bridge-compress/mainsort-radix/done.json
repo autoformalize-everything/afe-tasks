@@ -1,0 +1,33 @@
+{
+  "at": 1798275730.5966964,
+  "lock_tip": "e3f963082b5d28290dd270bf0022bd9d9fd92a36",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-26T09:01:31Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "23178b750df0c61b8cde1747de2a967b5d08be8b",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "23178b750df0c61b8cde1747de2a967b5d08be8b",
+      "number": 257,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "eecd2708062e3790",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/257"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "bzip2/bridge-compress/mainsort-radix",
+    "v": 1
+  },
+  "task": "bzip2/bridge-compress/mainsort-radix"
+}
