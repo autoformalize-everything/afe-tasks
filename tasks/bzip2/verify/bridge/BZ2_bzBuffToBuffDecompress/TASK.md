@@ -13,6 +13,14 @@ theorems named below chain.
 Read `projects/bzip2/trial/CONTRACT.md` (sections 3 to 5 and 8) and `projects/bzip2/bridge/AGENTS.md`
 first.
 
+## Where this stands
+
+`BZ2_decompress`'s contract did not say that the block arrays can be freed, which put this task on hold.
+`bzip2/bridge-decompress/owned-blocks` fixed that, errors included. Continue from this task's pull
+request: steps 1 and 2 and the parameter error are done there, and `readStream_of_streamEnd` shows that
+the theorems of step 4 chain. `Heap.lean` and `Teardown.lean` need small changes for the new contract.
+Next is step 3.
+
 ## Step 1: a `Spec` for `default_bzfree`
 
 `default_bzfree` is proved at L1 but has no `Spec.lean`, and L3 may assume nothing else about it.
@@ -60,14 +68,14 @@ The function decodes the first stream only and ignores what follows it, so do no
 ## Progress
 
 A finished step is a good `partial`: commit it, and say which step is next. An attempt that adds no
-new theorem reports `failure` and commits nothing. If `BZ2_bzDecompress`'s `Spec` lacks something you
-need, strengthen it here, without weakening a conclusion or adding a hypothesis. A gap that cannot be
+new theorem reports `failure` and commits nothing. If the `Spec` of `BZ2_bzDecompress` or
+`BZ2_decompress` lacks something you need, strengthen it here, without weakening a conclusion or adding a hypothesis. A gap that cannot be
 closed inside the files below is `spec_broken`, naming the goal.
 
 ## Done when
 
-- `projects/bzip2/bridge/check-task.sh` passes for `default_bzfree`, `BZ2_bzDecompress` and
-  `BZ2_bzBuffToBuffDecompress`.
+- `projects/bzip2/bridge/check-task.sh` passes for `default_bzfree`, `BZ2_decompress`,
+  `BZ2_bzDecompress` and `BZ2_bzBuffToBuffDecompress`.
 - `projects/bzip2/bridge/results/BZ2_bzBuffToBuffDecompress.toml` records the level proved, every
   precondition of the top theorem in words, `terminates = true`, and what stops the next level.
 - `fn/BZ2_bzBuffToBuffDecompress/` has `Spec.lean` and `Stack.lean`, as `AGENTS.md` asks.
@@ -84,6 +92,8 @@ This task may add and change only (`*` crosses directories), and never a `Lifted
 - `projects/bzip2/bridge/results/default_bzfree.toml`
 - `projects/bzip2/bridge/fn/BZ2_bzDecompress/*`
 - `projects/bzip2/bridge/results/BZ2_bzDecompress.toml`
+- `projects/bzip2/bridge/fn/BZ2_decompress/*`
+- `projects/bzip2/bridge/results/BZ2_decompress.toml`
 
 Everything else stays as it is. Report anything outside these files under followups. The linked-library
 theorems (`Bzip2/Bridge/Linked/`) for these functions are a later task.

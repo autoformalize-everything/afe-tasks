@@ -1,0 +1,5 @@
+# `fallbackSimpleSort` at L2: the exact words it leaves
+priority = 74
+deps = ["bzip2/verify/bridge/fallbackSimpleSort", "bzip2/verify/bridge/fallbackQSort3", "bzip2/verify/bridge/fallbackSort"]
+paths = ["projects/bzip2/bridge/fn/fallbackSimpleSort/*", "projects/bzip2/bridge/results/fallbackSimpleSort.toml", "projects/bzip2/bridge/fn/fallbackQSort3/*", "projects/bzip2/bridge/results/fallbackQSort3.toml", "projects/bzip2/bridge/fn/fallbackSort/*", "projects/bzip2/bridge/results/fallbackSort.toml", "projects/bzip2/bridge/fn/mainSort/Caller.lean"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3 && projects/bzip2/bridge/check-task.sh fallbackSort && projects/bzip2/bridge/check-task.sh mainSort"]
