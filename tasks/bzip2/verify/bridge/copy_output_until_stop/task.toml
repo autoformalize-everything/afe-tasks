@@ -1,0 +1,4 @@
+priority = 30
+deps = []
+paths = ["projects/bzip2/bridge/fn/copy_output_until_stop/*", "projects/bzip2/bridge/results/copy_output_until_stop.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh copy_output_until_stop"]

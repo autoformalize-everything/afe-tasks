@@ -1,0 +1,4 @@
+priority = 30
+deps = ["bzip2/verify/bridge/handle_compress", "bzip2/verify/bridge/isempty_RL", "bzip2/bridge-compress/state"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzCompress/*", "projects/bzip2/bridge/results/BZ2_bzCompress.toml", "projects/bzip2/bridge/fn/handle_compress/*", "projects/bzip2/bridge/results/handle_compress.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh handle_compress && projects/bzip2/bridge/check-task.sh BZ2_bzCompress"]

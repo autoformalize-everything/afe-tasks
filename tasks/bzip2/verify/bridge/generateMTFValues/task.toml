@@ -1,0 +1,4 @@
+priority = 50
+deps = ["bzip2/verify/bridge/makeMaps_e"]
+paths = ["projects/bzip2/bridge/fn/generateMTFValues/*", "projects/bzip2/bridge/results/generateMTFValues.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh generateMTFValues"]

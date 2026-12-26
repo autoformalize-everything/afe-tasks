@@ -1,0 +1,5 @@
+# `sendMTFValues`, part: choosing the tables
+priority = 83
+deps = ["bzip2/bridge-compress/send-state"]
+paths = ["projects/bzip2/bridge/fn/sendMTFValues/Choose*.lean"]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/sendMTFValues/Choose.lean && projects/bzip2/bridge/check-task.sh sendMTFValues"]

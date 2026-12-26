@@ -1,0 +1,4 @@
+priority = 60
+deps = []
+paths = ["projects/bzip2/bridge/fn/mmed3/*", "projects/bzip2/bridge/results/mmed3.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh mmed3"]
