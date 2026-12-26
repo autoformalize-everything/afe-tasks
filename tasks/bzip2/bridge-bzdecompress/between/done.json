@@ -1,0 +1,33 @@
+{
+  "at": 1798288299.7131045,
+  "lock_tip": "8b4630e6b264223b2b71c90c98dd41f6fb65602b",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T12:31:07Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "87ef665ee104ade8d3d465de597e1f0438245d4c",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-bzdecompress/between/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "87ef665ee104ade8d3d465de597e1f0438245d4c",
+      "number": 283,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "bdd497699252f434",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/283"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-bzdecompress/between",
+    "v": 1
+  },
+  "task": "bzip2/bridge-bzdecompress/between"
+}
