@@ -1,0 +1,33 @@
+{
+  "at": 1798303650.871907,
+  "lock_tip": "473569b2a798a3da137f767b2ba6d2abf88b4259",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 7,
+    "last": {
+      "at": "2026-12-26T16:47:03Z",
+      "by": "admin",
+      "epoch": 7,
+      "merged_sha": "2fd75a0bdd0fe06c45166772d73573a8f75683dd",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "2fd75a0bdd0fe06c45166772d73573a8f75683dd",
+      "number": 288,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "cf031975f3fdd30b",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/288"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-compress/mainsort-buckets",
+    "v": 1
+  },
+  "task": "bzip2/bridge-compress/mainsort-buckets"
+}
