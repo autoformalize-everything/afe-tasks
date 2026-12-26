@@ -1,0 +1,33 @@
+{
+  "at": 1798273599.9990778,
+  "lock_tip": "92650b66045bb15f1534a5e837c4b772a729904d",
+  "status": {
+    "author": "imlvts/corey-trial2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T08:26:04Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "5d5ca8436def2a433e1d77d053b31a0a889534c6",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/makeMaps_e/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "5d5ca8436def2a433e1d77d053b31a0a889534c6",
+      "number": 252,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "19118bf1a3c86c9a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/252"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/makeMaps_e",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/makeMaps_e"
+}
