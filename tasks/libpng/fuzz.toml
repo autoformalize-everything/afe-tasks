@@ -131,7 +131,8 @@ documentation), the oracle stays faithful to libpng and the finding is also an u
 # push_vm_diff has no campaign yet. A minute of it finds three kinds of mismatch, from optional chunks the oracle
 # does not interpret: libpng's sPLT warnings lack the `sPLT: ` prefix that the trace filter looks for
 # (pngrutil.c:1635), and with SETBENIGN off such a chunk's benign errors become errors. Up to 19 chunks would come
-# back one at a time under those three signatures. Fix the comparison first, then add the plan's two campaigns.
+# back one at a time under those three signatures. Once libpng/fuzz/push-vm-skipped
+# has fixed the comparison, add the plan's two campaigns.
 
 # Unit harnesses: one C function against the oracle's mirror of it; no datastream stands between them.
 
