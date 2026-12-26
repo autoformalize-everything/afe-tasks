@@ -1,0 +1,33 @@
+{
+  "at": 1798279486.839982,
+  "lock_tip": "28b53c389e01fb049e9a4765f9d0b3c0b597f4be",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T10:04:13Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "d9777a0dd8420ec57f939bdb61bc7f769bfbe341",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-stdio/contract/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "d9777a0dd8420ec57f939bdb61bc7f769bfbe341",
+      "number": 270,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "5f57f5a91a4f695b",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/270"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-stdio/contract",
+    "v": 1
+  },
+  "task": "bzip2/bridge-stdio/contract"
+}
