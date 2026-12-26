@@ -1,0 +1,33 @@
+{
+  "at": 1798281565.5551445,
+  "lock_tip": "592bff96b6200e1885cc7cb6f3c9085b2a37e54f",
+  "status": {
+    "author": "imlvts/corey-trial2",
+    "epoch": 5,
+    "last": {
+      "at": "2026-12-26T10:38:51Z",
+      "by": "admin",
+      "epoch": 5,
+      "merged_sha": "57dccab48cf51cca6c5bee6c345d30952a3c5c4d",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/fallbackQSort3/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "57dccab48cf51cca6c5bee6c345d30952a3c5c4d",
+      "number": 266,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "88de8ae2a2f886f7",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/266"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/fallbackQSort3",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/fallbackQSort3"
+}
