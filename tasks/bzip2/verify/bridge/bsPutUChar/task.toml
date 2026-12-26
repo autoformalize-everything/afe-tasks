@@ -1,0 +1,4 @@
+priority = 80
+deps = ["bzip2/verify/bridge/bsW"]
+paths = ["projects/bzip2/bridge/fn/bsPutUChar/*", "projects/bzip2/bridge/results/bsPutUChar.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh bsPutUChar"]

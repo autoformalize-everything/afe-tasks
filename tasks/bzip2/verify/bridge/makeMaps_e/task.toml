@@ -1,0 +1,4 @@
+priority = 80
+deps = []
+paths = ["projects/bzip2/bridge/fn/makeMaps_e/*", "projects/bzip2/bridge/results/makeMaps_e.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh makeMaps_e"]

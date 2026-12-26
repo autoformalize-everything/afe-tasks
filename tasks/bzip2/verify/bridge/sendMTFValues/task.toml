@@ -1,0 +1,4 @@
+priority = 50
+deps = ["bzip2/verify/bridge/BZ2_bz__AssertH__fail", "bzip2/verify/bridge/BZ2_hbAssignCodes", "bzip2/verify/bridge/BZ2_hbMakeCodeLengths", "bzip2/verify/bridge/bsW", "bzip2/bridge-compress/send-choose", "bzip2/bridge-compress/send-codes", "bzip2/bridge-compress/send-write"]
+paths = ["projects/bzip2/bridge/fn/sendMTFValues/*", "projects/bzip2/bridge/results/sendMTFValues.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh sendMTFValues"]

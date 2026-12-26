@@ -1,0 +1,4 @@
+priority = 80
+deps = []
+paths = ["projects/bzip2/bridge/fn/prepare_new_block/*", "projects/bzip2/bridge/results/prepare_new_block.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh prepare_new_block"]

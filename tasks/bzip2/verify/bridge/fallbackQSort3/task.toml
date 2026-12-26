@@ -1,0 +1,4 @@
+priority = 70
+deps = ["bzip2/verify/bridge/BZ2_bz__AssertH__fail", "bzip2/verify/bridge/fallbackSimpleSort"]
+paths = ["projects/bzip2/bridge/fn/fallbackQSort3/*", "projects/bzip2/bridge/results/fallbackQSort3.toml", "projects/bzip2/bridge/fn/fallbackSimpleSort/*", "projects/bzip2/bridge/results/fallbackSimpleSort.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3"]

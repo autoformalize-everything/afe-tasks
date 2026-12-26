@@ -1,0 +1,4 @@
+priority = 80
+deps = ["bzip2/verify/bridge/add_pair_to_block", "bzip2/verify/bridge/init_RL"]
+paths = ["projects/bzip2/bridge/fn/flush_RL/*", "projects/bzip2/bridge/results/flush_RL.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh flush_RL"]

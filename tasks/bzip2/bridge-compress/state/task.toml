@@ -1,0 +1,5 @@
+# The compressor's memory between calls, and room for its output
+priority = 85
+deps = []
+paths = ["projects/bzip2/bridge/fn/BZ2_compressBlock/State*.lean"]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/BZ2_compressBlock/State.lean && projects/bzip2/bridge/check-task.sh BZ2_compressBlock"]

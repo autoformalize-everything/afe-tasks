@@ -1,0 +1,5 @@
+# `sendMTFValues`, part: selectors and codes
+priority = 82
+deps = ["bzip2/bridge-compress/send-state"]
+paths = ["projects/bzip2/bridge/fn/sendMTFValues/Codes*.lean"]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/sendMTFValues/Codes.lean && projects/bzip2/bridge/check-task.sh sendMTFValues"]

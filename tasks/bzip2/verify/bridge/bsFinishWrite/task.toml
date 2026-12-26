@@ -1,0 +1,4 @@
+priority = 80
+deps = []
+paths = ["projects/bzip2/bridge/fn/bsFinishWrite/*", "projects/bzip2/bridge/results/bsFinishWrite.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh bsFinishWrite"]

@@ -1,0 +1,4 @@
+priority = 60
+deps = ["bzip2/verify/bridge/BZ2_bz__AssertH__fail", "bzip2/verify/bridge/mainQSort3", "bzip2/bridge-compress/mainsort-radix", "bzip2/bridge-compress/mainsort-buckets"]
+paths = ["projects/bzip2/bridge/fn/mainSort/*", "projects/bzip2/bridge/results/mainSort.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh mainSort"]
