@@ -1,0 +1,33 @@
+{
+  "at": 1798282796.153746,
+  "lock_tip": "d41353cfc0b8e39514cfc964c30bb60f80588a85",
+  "status": {
+    "author": "imlvts/corey-daybreak1",
+    "epoch": 7,
+    "last": {
+      "at": "2026-12-26T10:59:17Z",
+      "by": "admin",
+      "epoch": 7,
+      "merged_sha": "0f966de3b6f318d1a53698e5775695983621ea5a",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "0f966de3b6f318d1a53698e5775695983621ea5a",
+      "number": 263,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "8f68377231de63cf",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/263"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/generateMTFValues",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/generateMTFValues"
+}
