@@ -1,0 +1,33 @@
+{
+  "at": 1798280466.4107175,
+  "lock_tip": "088b0d30ce64b8700b48279268ccb58762024324",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 3,
+    "last": {
+      "at": "2026-12-26T10:20:33Z",
+      "by": "admin",
+      "epoch": 3,
+      "merged_sha": "6a64540b0ece721526003d842247fd047a50c1ee",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-compress/send-codes/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "6a64540b0ece721526003d842247fd047a50c1ee",
+      "number": 268,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "d2681647d58b1208",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/268"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-compress/send-codes",
+    "v": 1
+  },
+  "task": "bzip2/bridge-compress/send-codes"
+}
