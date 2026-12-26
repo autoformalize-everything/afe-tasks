@@ -1,0 +1,33 @@
+{
+  "at": 1798283340.733637,
+  "lock_tip": "46351efba7be74a712cdd22d69995a4407c6ac69",
+  "status": {
+    "author": "imlvts/corey-trial2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T11:08:24Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "4b1a438157186d36c1ed6fef55541277143a0400",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/sendMTFValues/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "4b1a438157186d36c1ed6fef55541277143a0400",
+      "number": 275,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "c67674fa55814d68",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/275"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/sendMTFValues",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/sendMTFValues"
+}
