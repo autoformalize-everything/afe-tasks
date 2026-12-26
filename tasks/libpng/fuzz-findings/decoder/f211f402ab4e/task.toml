@@ -1,0 +1,3 @@
+# Filed by the fuzz runner (campaign libpng/decoder-large).
+priority = 68
+paths = ["projects/libpng/decoder/Png/Decoder/*", "projects/libpng/oracle/Png/Oracle/*", "projects/libpng/tests/vectors/*", "projects/libpng/tests/Png/Test/*", "projects/libpng/docs/upstream-bugs/f211f402ab4e.md"]
