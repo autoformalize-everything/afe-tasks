@@ -1,0 +1,5 @@
+# The Oracle for the stdio layer: one file at a time
+priority = 80
+deps = []
+paths = ["projects/bzip2/oracle/Bzip2/Oracle/Stdio.lean", "projects/bzip2/oracle/Bzip2/Oracle/Stdio/*", "projects/bzip2/tests/Bzip2/Test/Stdio*.lean", "projects/bzip2/trial/oracle-map.tsv"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh"]

@@ -1,0 +1,4 @@
+priority = 45
+deps = ["bzip2/bridge-stdio/contract", "bzip2/verify/bridge/BZ2_bzCompressInit", "bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzWriteOpen/*", "projects/bzip2/bridge/results/BZ2_bzWriteOpen.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzWriteOpen"]

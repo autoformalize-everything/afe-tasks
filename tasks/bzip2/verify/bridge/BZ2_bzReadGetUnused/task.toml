@@ -1,0 +1,4 @@
+priority = 42
+deps = ["bzip2/verify/bridge/BZ2_bzReadOpen"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzReadGetUnused/*", "projects/bzip2/bridge/results/BZ2_bzReadGetUnused.toml", "projects/bzip2/bridge/fn/BZ2_bzReadOpen/*", "projects/bzip2/bridge/results/BZ2_bzReadOpen.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzReadOpen && projects/bzip2/bridge/check-task.sh BZ2_bzReadGetUnused"]

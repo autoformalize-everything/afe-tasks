@@ -1,0 +1,4 @@
+priority = 40
+deps = ["bzip2/verify/bridge/bzopen_or_bzdopen"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzdopen/*", "projects/bzip2/bridge/results/BZ2_bzdopen.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzdopen"]

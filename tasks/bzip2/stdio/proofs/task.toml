@@ -1,0 +1,5 @@
+# Proofs: a file written through the stdio layer reads back
+priority = 65
+deps = ["bzip2/stdio/model"]
+paths = ["projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean", "projects/bzip2/proofs/Bzip2/Proofs/Stdio/*"]
+verify = ["sh", "-c", "test -f projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean && projects/bzip2/tools/verify.sh"]
