@@ -1,0 +1,33 @@
+{
+  "at": 1798279153.3951147,
+  "lock_tip": "738cbb819d595dfc416c3803154a57ef3acc9a0c",
+  "status": {
+    "author": "imlvts/corey-sonnet1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T09:58:37Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "d2fef3b86947f45c510b7b5c81174786bd3e8b58",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-compress/send-choose/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "d2fef3b86947f45c510b7b5c81174786bd3e8b58",
+      "number": 269,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "7b431f9253dd93a9",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/269"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-compress/send-choose",
+    "v": 1
+  },
+  "task": "bzip2/bridge-compress/send-choose"
+}
