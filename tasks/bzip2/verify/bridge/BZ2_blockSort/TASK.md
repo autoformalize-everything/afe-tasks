@@ -16,6 +16,20 @@ You may strengthen the `Spec` of `mainSort`, `fallbackSort` in its own directory
 weaken a conclusion or add a hypothesis there. This is an exception to the rule in `AGENTS.md`. For any other
 callee, report `spec_broken` with the exact goal that fails.
 
+## Where this stands
+
+The contracts of the fallback sort were too weak, which put this task on hold.
+`bzip2/bridge-compress/fallback-sort` and the two tasks before it fixed that: `fallbackSort`'s `Spec` now
+gives the Oracle's order and the block put back. Continue from this task's pull request, which has the
+path through the main sort (`main_path`, `run_search`).
+
+- `Gap.lean` there shows that the old `Spec` was too weak. It no longer holds: delete it.
+- What is left is the two paths through `fallbackSort` (`blocksort.c:1044-1045`, `1075-1080`), then the
+  theorem for the whole function.
+- L2 also needs that when `Bwt.rootSize w = w.size` the rotations of `w` are distinct, so that the
+  Oracle's pointer is the C's. No theorem of `proofs/` says so. Prove it in `fn/BZ2_blockSort/`, and put
+  the move to `proofs/` under followups.
+
 ## Progress
 
 A `partial` must add a proved theorem that the next attempt can build on: say which are proved and which are

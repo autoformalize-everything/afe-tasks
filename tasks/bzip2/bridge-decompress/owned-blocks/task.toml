@@ -1,0 +1,5 @@
+# `BZ2_decompress`, part: the block arrays it leaves can be freed
+priority = 75
+deps = ["bzip2/verify/bridge/BZ2_decompress", "bzip2/verify/bridge/BZ2_bzDecompress"]
+paths = ["projects/bzip2/bridge/fn/BZ2_decompress/*", "projects/bzip2/bridge/results/BZ2_decompress.toml", "projects/bzip2/bridge/fn/BZ2_bzDecompress/*", "projects/bzip2/bridge/results/BZ2_bzDecompress.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_decompress && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress"]
