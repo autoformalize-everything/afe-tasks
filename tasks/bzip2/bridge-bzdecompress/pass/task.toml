@@ -1,0 +1,14 @@
+# One pass of the loop
+priority = 91
+deps = [
+  "bzip2/bridge-bzdecompress/between",
+  "bzip2/verify/bridge/BZ2_decompress",
+  "bzip2/verify/bridge/unRLE_obuf_to_output_FAST",
+  "bzip2/verify/bridge/unRLE_obuf_to_output_SMALL",
+]
+paths = [
+  "projects/bzip2/bridge/fn/BZ2_bzDecompress/Pass*.lean",
+  "projects/bzip2/bridge/fn/BZ2_bzDecompress/Between*.lean",
+  "projects/bzip2/bridge/fn/BZ2_bzDecompress/Crc.lean",
+]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/BZ2_bzDecompress/Pass.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress"]

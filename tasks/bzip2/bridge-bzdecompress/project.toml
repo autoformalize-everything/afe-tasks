@@ -1,0 +1,39 @@
+# BZ2_bzDecompress on the bridge track, split into parts (the user's decision, 2026-12-26): fifteen attempts
+# at the whole function each proved a little and left it at L0. The parts meet in
+# tasks/bzip2/verify/bridge/BZ2_bzDecompress, which depends on all of them.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-bridge:dev"
+prepare = ["sh", "projects/bzip2/tools/use-image-packages.sh"]
+max_failures = 4
+
+prompt = """
+This task proves one part of BZ2_bzDecompress on the bridge track of the bzip2 trial. Read
+projects/bzip2/bridge/AGENTS.md, then the task. projects/bzip2/upstream/, the oracle, the track's
+toolchain and its shared library are never changed. Cite the C as `file.c:LINE` after reading the
+lines. A lemma that belongs in the shared library stays in this task's files, and the move goes
+under followups.
+
+Partial work is welcome when it adds a proved theorem the next attempt can build on; say in the
+summary which are proved and which are missing. An attempt that adds no new theorem reports
+`failure` with the reason, and commits nothing: no commit that only rewords notes. If the task's
+statement, or the interface it is given, is wrong or cannot be proved, report `spec_broken` with the
+counterexample or the exact goal that fails.
+"""
+
+review_prompt = """
+This task proves one part of BZ2_bzDecompress. Run the task's check yourself, and `#print axioms` on
+each main theorem the task asks for (propext, Classical.choice and Quot.sound at most). Judge:
+- each theorem is about the lifted blocks of fn/BZ2_bzDecompress/Lifted.lean, its callees' `Spec`s, or (for `count`) the Oracle, not a restatement;
+- everything the task lists is proved, for all inputs it names; none is left as a hypothesis;
+- no hypothesis is one that the function's real callers, or the parts before this one, cannot meet.
+Hold the change to TASK.md and nothing more: an idea beyond it is a followup, not a reason for changes.
+"""
+
+[agent.work]
+model = "opus-5.6"
+effort = "high"
+
+[agent.review]
+model = "opus-5.6"
+effort = "high"
