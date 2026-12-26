@@ -1,0 +1,33 @@
+{
+  "at": 1798274051.5315263,
+  "lock_tip": "1935bd7eaa704c46a81c9cd20aeed45609ae19c4",
+  "status": {
+    "author": "imlvts/corey-sol1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T08:33:32Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "5e19e4531dc4898450e9e51055152a652297411d",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/bsPutUInt32/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "5e19e4531dc4898450e9e51055152a652297411d",
+      "number": 254,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "5b7cc48e5b2c05dd",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/254"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/bsPutUInt32",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/bsPutUInt32"
+}
