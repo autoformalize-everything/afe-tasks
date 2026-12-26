@@ -1,0 +1,4 @@
+priority = 60
+deps = ["bzip2/verify/bridge/BZ2_bzDecompress", "bzip2/verify/bridge/BZ2_bzDecompressInit", "bzip2/verify/bridge/BZ2_bzDecompressEnd", "bzip2/verify/bridge/default_bzalloc", "bzip2/verify/bridge/default_bzfree"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzBuffToBuffDecompress/*", "projects/bzip2/bridge/results/BZ2_bzBuffToBuffDecompress.toml", "projects/bzip2/bridge/fn/default_bzfree/*", "projects/bzip2/bridge/results/default_bzfree.toml", "projects/bzip2/bridge/fn/BZ2_bzDecompress/*", "projects/bzip2/bridge/results/BZ2_bzDecompress.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh default_bzfree && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress && projects/bzip2/bridge/check-task.sh BZ2_bzBuffToBuffDecompress"]
