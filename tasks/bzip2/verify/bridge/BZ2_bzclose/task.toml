@@ -1,0 +1,4 @@
+priority = 39
+deps = ["bzip2/verify/bridge/BZ2_bzWriteClose", "bzip2/verify/bridge/BZ2_bzReadClose", "bzip2/verify/bridge/BZ2_bzRead", "bzip2/verify/bridge/BZ2_bzWrite"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzclose/*", "projects/bzip2/bridge/results/BZ2_bzclose.toml", "projects/bzip2/bridge/fn/BZ2_bzWriteClose/*", "projects/bzip2/bridge/results/BZ2_bzWriteClose.toml", "projects/bzip2/bridge/fn/BZ2_bzWriteClose64/*", "projects/bzip2/bridge/results/BZ2_bzWriteClose64.toml", "projects/bzip2/bridge/fn/BZ2_bzReadClose/*", "projects/bzip2/bridge/results/BZ2_bzReadClose.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzWriteClose && projects/bzip2/bridge/check-task.sh BZ2_bzWriteClose64 && projects/bzip2/bridge/check-task.sh BZ2_bzReadClose && projects/bzip2/bridge/check-task.sh BZ2_bzclose"]

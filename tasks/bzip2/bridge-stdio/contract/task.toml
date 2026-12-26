@@ -1,0 +1,5 @@
+# The bridge's contract for C's stdio
+priority = 75
+deps = ["bzip2/stdio/model"]
+paths = ["projects/bzip2/bridge/Bzip2/Bridge/Stdio.lean", "projects/bzip2/bridge/Bzip2/Bridge/Stdio/*", "projects/bzip2/bridge/fn/myfeof/*", "projects/bzip2/bridge/results/myfeof.toml", "projects/bzip2/bridge/README.md", "projects/bzip2/bridge/AGENTS.md"]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/Bzip2/Bridge/Stdio.lean && projects/bzip2/bridge/check-task.sh myfeof && sh projects/bzip2/bridge/verify.sh"]

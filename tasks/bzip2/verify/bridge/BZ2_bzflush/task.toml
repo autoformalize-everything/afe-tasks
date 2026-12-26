@@ -1,0 +1,4 @@
+priority = 40
+deps = ["bzip2/stdio/model"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzflush/*", "projects/bzip2/bridge/results/BZ2_bzflush.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzflush"]

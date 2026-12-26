@@ -1,0 +1,4 @@
+priority = 42
+deps = ["bzip2/verify/bridge/BZ2_bzWriteClose64"]
+paths = ["projects/bzip2/bridge/fn/BZ2_bzWriteClose/*", "projects/bzip2/bridge/results/BZ2_bzWriteClose.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzWriteClose"]

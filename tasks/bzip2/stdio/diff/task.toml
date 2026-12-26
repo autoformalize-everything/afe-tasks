@@ -1,0 +1,5 @@
+# Fuzz: the stdio layer against its Oracle
+priority = 70
+deps = ["bzip2/stdio/model"]
+paths = ["projects/bzip2/fuzz/unit/stdio_diff.c", "projects/bzip2/fuzz/ffi/Bzip2/Ffi/Unit/Stdio.lean", "projects/bzip2/fuzz/corpus/stdio-seed/*"]
+verify = ["sh", "-c", "projects/bzip2/tools/verify.sh && python3 projects/bzip2/tools/check_fuzz.py --build && projects/bzip2/fuzz/run.sh stdio 60 -runs=0"]
