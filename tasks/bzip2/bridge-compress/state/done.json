@@ -1,0 +1,33 @@
+{
+  "at": 1798273524.998566,
+  "lock_tip": "b73e885cae716372869a8f62cee03abc70c2b180",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T08:24:48Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "e697721045724c007941774da819cc5edeaa7d61",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-compress/state/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "e697721045724c007941774da819cc5edeaa7d61",
+      "number": 250,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "0025aa9c2ed60cbb",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/250"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-compress/state",
+    "v": 1
+  },
+  "task": "bzip2/bridge-compress/state"
+}
