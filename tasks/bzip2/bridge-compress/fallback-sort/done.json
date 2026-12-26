@@ -1,0 +1,33 @@
+{
+  "at": 1798320234.3098245,
+  "lock_tip": "99c7f84b8ad6ef6348a566d65bef131a510ee8a8",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T21:23:25Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "7915853c6e5b2fa6214a44a634deba7378fd53b1",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-compress/fallback-sort/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "7915853c6e5b2fa6214a44a634deba7378fd53b1",
+      "number": 294,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "7711fc0fe404cafd",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/294"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-compress/fallback-sort",
+    "v": 1
+  },
+  "task": "bzip2/bridge-compress/fallback-sort"
+}
