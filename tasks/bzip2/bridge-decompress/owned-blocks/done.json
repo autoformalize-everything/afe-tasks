@@ -1,0 +1,33 @@
+{
+  "at": 1798324705.600136,
+  "lock_tip": "ed501e2528b919fa5902bed31b7ee8a4b7d73627",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 7,
+    "last": {
+      "at": "2026-12-26T22:37:56Z",
+      "by": "admin",
+      "epoch": 7,
+      "merged_sha": "6c264744124fe393bf00442124f7e03339cf94e4",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-decompress/owned-blocks/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "6c264744124fe393bf00442124f7e03339cf94e4",
+      "number": 292,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "56cb1e29704ec1e4",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/292"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-decompress/owned-blocks",
+    "v": 1
+  },
+  "task": "bzip2/bridge-decompress/owned-blocks"
+}
