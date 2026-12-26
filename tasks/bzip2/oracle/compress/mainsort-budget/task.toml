@@ -1,0 +1,10 @@
+# The main sort's Oracle: check the work budget where the C does
+priority = 95
+deps = []
+paths = [
+  "projects/bzip2/oracle/Bzip2/Oracle/Compress/MainSort.lean",
+  "projects/bzip2/proofs/Bzip2/Proofs/Compress/MainSort/*",
+  "projects/bzip2/proofs/Bzip2/Proofs/StreamInvariance/Sort.lean",
+  "projects/bzip2/tests/Bzip2/Test/MainSort*.lean",
+]
+verify = ["sh", "-c", "test -f projects/bzip2/tests/Bzip2/Test/MainSort.lean && sh projects/bzip2/tools/verify.sh"]

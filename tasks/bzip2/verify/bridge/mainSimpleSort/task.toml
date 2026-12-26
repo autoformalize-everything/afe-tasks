@@ -1,4 +1,4 @@
 priority = 60
-deps = ["bzip2/verify/bridge/mainGtU"]
+deps = ["bzip2/oracle/compress/mainsort-budget", "bzip2/verify/bridge/mainGtU"]
 paths = ["projects/bzip2/bridge/fn/mainSimpleSort/*", "projects/bzip2/bridge/results/mainSimpleSort.toml"]
 verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh mainSimpleSort"]
