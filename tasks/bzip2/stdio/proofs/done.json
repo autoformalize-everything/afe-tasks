@@ -1,0 +1,33 @@
+{
+  "at": 1798282653.2241313,
+  "lock_tip": "2f0648586bce9a53eae0f589a204310ac9d940b5",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 8,
+    "last": {
+      "at": "2026-12-26T10:57:00Z",
+      "by": "admin",
+      "epoch": 8,
+      "merged_sha": "326cfe6f477d9b3864055bed088a06f7adee53aa",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/stdio/proofs/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "326cfe6f477d9b3864055bed088a06f7adee53aa",
+      "number": 262,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "41ff99097e7db479",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/262"
+    },
+    "rounds": 2,
+    "strikes": 0,
+    "task": "bzip2/stdio/proofs",
+    "v": 1
+  },
+  "task": "bzip2/stdio/proofs"
+}
