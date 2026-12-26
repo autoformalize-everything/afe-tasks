@@ -1,0 +1,33 @@
+{
+  "at": 1798273448.8156114,
+  "lock_tip": "2007a23ddb751826642419c93f630716809dc117",
+  "status": {
+    "author": "imlvts/corey-trial1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-26T08:23:33Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "8cb5a5610a9d506cd39cc9451445d0368bbc14de",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/bsPutUChar/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "8cb5a5610a9d506cd39cc9451445d0368bbc14de",
+      "number": 249,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "3d5e47d31670dd8a",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/249"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/bsPutUChar",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/bsPutUChar"
+}
