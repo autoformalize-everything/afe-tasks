@@ -1,0 +1,33 @@
+{
+  "at": 1798266317.3998983,
+  "lock_tip": "dd8b1380bc1e156ce904b472fd6c1063a094338e",
+  "status": {
+    "author": "imlvts/corey-sonnet2",
+    "epoch": 4,
+    "last": {
+      "at": "2026-12-26T06:24:43Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "0ebf765793e8d72acfd971f77dfed8b6d2ed1432",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/libpng/fuzz/push-vm-skipped/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "0ebf765793e8d72acfd971f77dfed8b6d2ed1432",
+      "number": 248,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "868a7449bd4d84c5",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/248"
+    },
+    "rounds": 1,
+    "strikes": 0,
+    "task": "libpng/fuzz/push-vm-skipped",
+    "v": 1
+  },
+  "task": "libpng/fuzz/push-vm-skipped"
+}
