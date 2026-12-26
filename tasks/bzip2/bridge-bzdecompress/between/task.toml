@@ -1,0 +1,13 @@
+# The memory between two calls
+priority = 92
+deps = [
+  "bzip2/verify/bridge/BZ2_decompress",
+]
+paths = [
+  "projects/bzip2/bridge/fn/BZ2_bzDecompress/Between*.lean",
+  "projects/bzip2/bridge/fn/BZ2_bzDecompress/Renew.lean",
+  "projects/bzip2/bridge/fn/BZ2_bzDecompress/Suspended.lean",
+  "projects/bzip2/bridge/fn/BZ2_decompress/*",
+  "projects/bzip2/bridge/results/BZ2_decompress.toml",
+]
+verify = ["sh", "-c", "test -f projects/bzip2/bridge/fn/BZ2_bzDecompress/Between.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress"]

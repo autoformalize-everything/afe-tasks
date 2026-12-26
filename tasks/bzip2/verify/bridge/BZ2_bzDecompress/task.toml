@@ -1,4 +1,4 @@
 priority = 50
-deps = ["bzip2/verify/bridge/BZ2_decompress", "bzip2/verify/bridge/unRLE_obuf_to_output_FAST", "bzip2/verify/bridge/unRLE_obuf_to_output_SMALL", "bzip2/verify/bridge/BZ2_bz__AssertH__fail"]
+deps = ["bzip2/bridge-bzdecompress/between", "bzip2/bridge-bzdecompress/pass", "bzip2/bridge-bzdecompress/count", "bzip2/verify/bridge/BZ2_decompress", "bzip2/verify/bridge/unRLE_obuf_to_output_FAST", "bzip2/verify/bridge/unRLE_obuf_to_output_SMALL", "bzip2/verify/bridge/BZ2_bz__AssertH__fail"]
 paths = ["projects/bzip2/bridge/fn/BZ2_bzDecompress/*", "projects/bzip2/bridge/results/BZ2_bzDecompress.toml", "projects/bzip2/bridge/fn/BZ2_decompress/*", "projects/bzip2/bridge/results/BZ2_decompress.toml"]
 verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_decompress && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress"]
