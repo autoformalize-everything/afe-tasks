@@ -2,32 +2,11 @@
 # projects/bzip2/trial/difffuzz/README.md, "The fuzz campaign"). One campaign per Rocq copy of an
 # Oracle function, added once its rocqspec task is merged. A copy's L2 counts after 10 million
 # inputs, or 24 hours of fuzzing for the slow ones, without a finding (`afe-fleet fuzz stats`).
-
-[[campaign]]
-name = "difffuzz-BZ2_hbAssignCodes"
-build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "BZ2_hbAssignCodes"]
-target = "projects/bzip2/trial/difffuzz/build/BZ2_hbAssignCodes"
-flags = ["-timeout=60", "-max_len=1400"]
-every = "1h"
-minutes = 15
-jobs = 4
-max_open = 1
-priority = 95
-# a disagreement is fixed in the Rocq copy or the harness; one in the Oracle goes under followups
-paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
-
-[[campaign]]
-name = "difffuzz-BZ2_hbCreateDecodeTables"
-build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "BZ2_hbCreateDecodeTables"]
-target = "projects/bzip2/trial/difffuzz/build/BZ2_hbCreateDecodeTables"
-# an input is at most 1 + 2 + 5 * (258 + 3) bytes (the harness's header)
-flags = ["-timeout=60", "-max_len=1400"]
-every = "1h"
-minutes = 15
-jobs = 4
-max_open = 1
-priority = 95
-paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
+#
+# Retired on 2026-12-26, quota met without a finding (the VST and RefinedC tracks get no new work):
+# BZ2_hbAssignCodes, BZ2_hbCreateDecodeTables, add_pair_to_block, bsW, mainGtU,
+# unRLE_obuf_to_output_FAST and BZ2_bzCompressEnd, each with over 48 million inputs. The one below
+# had run 21 of its 24 hours; remove it too once `afe-fleet fuzz stats` shows 24.
 
 [[campaign]]
 name = "difffuzz-BZ2_hbMakeCodeLengths"
@@ -36,74 +15,6 @@ target = "projects/bzip2/trial/difffuzz/build/BZ2_hbMakeCodeLengths"
 # an input is at most 2 + 1 + 4 + 4 * 258 bytes (the harness's header). About 10 inputs/s (the
 # extracted copy indexes unary lists), so this copy's L2 waits for the 24-hour rule, not 10M inputs
 flags = ["-timeout=60", "-max_len=1100"]
-every = "1h"
-minutes = 15
-jobs = 4
-max_open = 1
-priority = 95
-paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
-
-[[campaign]]
-name = "difffuzz-add_pair_to_block"
-build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "add_pair_to_block"]
-target = "projects/bzip2/trial/difffuzz/build/add_pair_to_block"
-# an input is at most 1 + 1 + 1 + 4 + 2 + 32 + 4095 bytes (the harness's header)
-flags = ["-timeout=60", "-max_len=4200"]
-every = "1h"
-minutes = 15
-jobs = 4
-max_open = 1
-priority = 95
-paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
-
-[[campaign]]
-name = "difffuzz-bsW"
-build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "bsW"]
-target = "projects/bzip2/trial/difffuzz/build/bsW"
-# an input is at most 1 + 1 + 4 + 1 + 4 + 1 + (63 + 4 + 3) bytes (the harness's header)
-flags = ["-timeout=60", "-max_len=128"]
-every = "1h"
-minutes = 15
-jobs = 4
-max_open = 1
-priority = 95
-paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
-
-[[campaign]]
-name = "difffuzz-mainGtU"
-build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "mainGtU"]
-target = "projects/bzip2/trial/difffuzz/build/mainGtU"
-# the explicit bytes reach about 3.2 KB (a 1,024-entry block and its quadrant); the harness's
-# generator fills anything past the input's end
-flags = ["-timeout=60", "-max_len=4096"]
-every = "1h"
-minutes = 15
-jobs = 4
-max_open = 1
-priority = 95
-paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
-
-[[campaign]]
-name = "difffuzz-unRLE_obuf_to_output_FAST"
-build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "unRLE_obuf_to_output_FAST"]
-target = "projects/bzip2/trial/difffuzz/build/unRLE_obuf_to_output_FAST"
-# the explicit bytes cover a 512-entry block's bytes and links and its calls' states; the
-# harness's generator fills anything past the input's end, up to 4,096 entries (or 262,143 for
-# one input in 4,096, chosen by a hash of the input)
-flags = ["-timeout=60", "-max_len=4096"]
-every = "1h"
-minutes = 15
-jobs = 4
-max_open = 1
-priority = 95
-paths = ["projects/bzip2/rocqspec/*", "projects/bzip2/trial/difffuzz/*"]
-
-[[campaign]]
-name = "difffuzz-BZ2_bzCompressEnd"
-build = ["sh", "projects/bzip2/trial/difffuzz/build.sh", "BZ2_bzCompressEnd"]
-target = "projects/bzip2/trial/difffuzz/build/BZ2_bzCompressEnd"
-# an input is 1 + 4 + 4 bytes (the harness's header); the rest is ignored
-flags = ["-timeout=60", "-max_len=64"]
 every = "1h"
 minutes = 15
 jobs = 4
