@@ -13,11 +13,15 @@ Read `projects/bzip2/trial/CONTRACT.md` (sections 3 to 5 and 8) and `projects/bz
 
 After any read, a failed one included, everything is freed. Also the null handle and a handle that writes. `bzerror` may be null: cover both.
 
-## If a callee's `Spec` is too weak
+## If another function's `Spec` is too weak
 
-You may strengthen the `Spec` of `BZ2_bzReadOpen` in its own directory and keep its record true.
-Never weaken a conclusion or add a hypothesis there. This is an exception to the rule in `AGENTS.md`. For any other callee,
-report `spec_broken` with the exact goal that fails.
+You may strengthen the `Spec` of any function this one calls, directly or not, in its own directory, and the shared
+definitions there. This is an exception to the rule in `AGENTS.md`. Add conclusions or weaken hypotheses; never weaken a
+conclusion or add a hypothesis. Repair every proof that the change breaks, in whichever directory it is, and keep the records true.
+Do not report `spec_broken` for a gap that you can close this way.
+
+The task's check covers this function, every function whose directory differs from `origin/master`, and every function that
+imports one of those. It prints the list first.
 
 ## Progress
 
@@ -26,7 +30,7 @@ adds none reports `failure` and commits nothing.
 
 ## Done when
 
-- `projects/bzip2/bridge/check-task.sh` passes for `BZ2_bzReadOpen`, `BZ2_bzReadClose`.
+- The task's check passes (`projects/bzip2/bridge/check-task.sh` for each function it lists).
 - `projects/bzip2/bridge/results/BZ2_bzReadClose.toml` records the level proved, every precondition of the top theorem in words, `terminates = true`, and
   what stops the next level. L4 is not expected: the theorems about whole sequences of calls are in `proofs/Bzip2/Proofs/Stdio.lean`.
 - `fn/BZ2_bzReadClose/` has `Spec.lean`, `Stack.lean` and `Example.lean`, as `AGENTS.md` asks.
@@ -38,9 +42,9 @@ library's own callers cannot meet.
 
 This task may add and change only (`*` crosses directories), and never a `Lifted.lean`:
 
-- `projects/bzip2/bridge/fn/BZ2_bzReadClose/*`
-- `projects/bzip2/bridge/results/BZ2_bzReadClose.toml`
-- `projects/bzip2/bridge/fn/BZ2_bzReadOpen/*`
-- `projects/bzip2/bridge/results/BZ2_bzReadOpen.toml`
+- `projects/bzip2/bridge/fn/*`
+- `projects/bzip2/bridge/results/*`
 
-Everything else stays as it is. Report anything outside these files under followups.
+The work belongs in `fn/BZ2_bzReadClose/`. Touch another function's directory only to strengthen a contract as said above, or
+to repair a proof that such a change breaks. Everything else stays as it is: the C, the oracle, `proofs/`, the track's toolchain and
+shared library, its scripts. Report anything outside these files under followups.

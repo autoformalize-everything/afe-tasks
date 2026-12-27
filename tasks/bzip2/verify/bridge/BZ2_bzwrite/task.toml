@@ -1,4 +1,4 @@
 priority = 41
 deps = ["bzip2/verify/bridge/BZ2_bzWrite"]
-paths = ["projects/bzip2/bridge/fn/BZ2_bzwrite/*", "projects/bzip2/bridge/results/BZ2_bzwrite.toml"]
-verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzwrite"]
+paths = ["projects/bzip2/bridge/fn/*", "projects/bzip2/bridge/results/*"]
+verify = ["bash", "-c", "set -eu\nb=$(git merge-base origin/master HEAD)\nd=$(git diff --name-only \"$b\" -- projects/bzip2/bridge/fn | cut -d/ -f5 | sort -u)\nl=\"BZ2_bzwrite $d\"\nfor f in $d; do l=\"$l $(grep -rlE \"^import fn[.]$f([.]|\\$)\" projects/bzip2/bridge/fn | cut -d/ -f5 | sort -u)\"; done\nl=$(printf '%s\\n' $l | sort -u); echo \"checking:\" $l\nfor f in $l; do projects/bzip2/bridge/check-task.sh \"$f\"; done"]
