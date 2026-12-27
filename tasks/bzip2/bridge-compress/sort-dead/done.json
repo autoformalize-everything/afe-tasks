@@ -1,0 +1,33 @@
+{
+  "at": 1798409008.5799274,
+  "lock_tip": "2130e4acfa1420c3e824513a414916e13d74d262",
+  "status": {
+    "author": "imlvts/corey-sonnet3",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-27T22:03:00Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "55cf81f215ff58894da45597dd61ff4294a9d088",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-compress/sort-dead/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "55cf81f215ff58894da45597dd61ff4294a9d088",
+      "number": 306,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "0947600676be8382",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/306"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-compress/sort-dead",
+    "v": 1
+  },
+  "task": "bzip2/bridge-compress/sort-dead"
+}
