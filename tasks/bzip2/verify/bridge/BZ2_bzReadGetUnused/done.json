@@ -1,0 +1,34 @@
+{
+  "at": 1798392344.8378592,
+  "lock_tip": "dee9184c62a931b6bae142ec2c94b049f499c534",
+  "status": {
+    "author": "imlvts/corey-opus",
+    "epoch": 4,
+    "failed_at": "2026-12-27T16:20:12Z",
+    "last": {
+      "at": "2026-12-27T17:25:15Z",
+      "by": "admin",
+      "epoch": 4,
+      "merged_sha": "01e471d0c9d6cd860066f572b64213101cb22a35",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/BZ2_bzReadGetUnused/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "01e471d0c9d6cd860066f572b64213101cb22a35",
+      "number": 299,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "b952df6f804becdb",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/299"
+    },
+    "rounds": 0,
+    "strikes": 1,
+    "task": "bzip2/verify/bridge/BZ2_bzReadGetUnused",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/BZ2_bzReadGetUnused"
+}
