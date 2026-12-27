@@ -1,4 +1,4 @@
 priority = 44
-deps = ["bzip2/verify/bridge/BZ2_bzReadOpen", "bzip2/verify/bridge/BZ2_bzDecompress", "bzip2/bridge-stdio/contract"]
-paths = ["projects/bzip2/bridge/fn/BZ2_bzRead/*", "projects/bzip2/bridge/results/BZ2_bzRead.toml", "projects/bzip2/bridge/fn/BZ2_bzReadOpen/*", "projects/bzip2/bridge/results/BZ2_bzReadOpen.toml", "projects/bzip2/bridge/fn/BZ2_bzDecompress/*", "projects/bzip2/bridge/results/BZ2_bzDecompress.toml", "projects/bzip2/bridge/fn/myfeof/*", "projects/bzip2/bridge/results/myfeof.toml"]
-verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_bzReadOpen && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress && projects/bzip2/bridge/check-task.sh myfeof && projects/bzip2/bridge/check-task.sh BZ2_bzRead"]
+deps = ["bzip2/bridge-decompress/malloc-pos", "bzip2/verify/bridge/BZ2_bzReadOpen", "bzip2/verify/bridge/BZ2_bzDecompress", "bzip2/bridge-stdio/contract"]
+paths = ["projects/bzip2/bridge/fn/*", "projects/bzip2/bridge/results/*"]
+verify = ["bash", "-c", "set -eu\nb=$(git merge-base origin/master HEAD)\nd=$(git diff --name-only \"$b\" -- projects/bzip2/bridge/fn | cut -d/ -f5 | sort -u)\nl=\"BZ2_bzRead $d\"\nfor f in $d; do l=\"$l $(grep -rlE \"^import fn[.]$f([.]|\\$)\" projects/bzip2/bridge/fn | cut -d/ -f5 | sort -u)\"; done\nl=$(printf '%s\\n' $l | sort -u); echo \"checking:\" $l\nfor f in $l; do projects/bzip2/bridge/check-task.sh \"$f\"; done"]

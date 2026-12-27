@@ -1,0 +1,5 @@
+# BZ2_decompress: its allocations are asked for with `pos` where alloca puts it, not at every address
+priority = 75
+deps = ["bzip2/verify/bridge/BZ2_decompress", "bzip2/verify/bridge/BZ2_bzDecompress", "bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress", "bzip2/verify/bridge/BZ2_bzReadOpen"]
+paths = ["projects/bzip2/bridge/fn/BZ2_decompress/*", "projects/bzip2/bridge/results/BZ2_decompress.toml", "projects/bzip2/bridge/fn/BZ2_bzDecompress/*", "projects/bzip2/bridge/results/BZ2_bzDecompress.toml", "projects/bzip2/bridge/fn/BZ2_bzBuffToBuffDecompress/*", "projects/bzip2/bridge/results/BZ2_bzBuffToBuffDecompress.toml", "projects/bzip2/bridge/fn/BZ2_bzReadOpen/*", "projects/bzip2/bridge/results/BZ2_bzReadOpen.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh BZ2_decompress && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress && projects/bzip2/bridge/check-task.sh BZ2_bzBuffToBuffDecompress && projects/bzip2/bridge/check-task.sh BZ2_bzReadOpen"]

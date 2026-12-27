@@ -1,0 +1,5 @@
+# The block sort: the objects it adds are dead when it returns
+priority = 75
+deps = ["bzip2/verify/bridge/BZ2_blockSort", "bzip2/bridge-compress/fallback-sort", "bzip2/verify/bridge/BZ2_compressBlock"]
+paths = ["projects/bzip2/bridge/fn/BZ2_blockSort/*", "projects/bzip2/bridge/results/BZ2_blockSort.toml", "projects/bzip2/bridge/fn/fallbackSort/*", "projects/bzip2/bridge/results/fallbackSort.toml", "projects/bzip2/bridge/fn/mainSort/*", "projects/bzip2/bridge/results/mainSort.toml", "projects/bzip2/bridge/fn/BZ2_compressBlock/*", "projects/bzip2/bridge/results/BZ2_compressBlock.toml"]
+verify = ["sh", "-c", "projects/bzip2/bridge/check-task.sh fallbackSort && projects/bzip2/bridge/check-task.sh mainSort && projects/bzip2/bridge/check-task.sh BZ2_blockSort && projects/bzip2/bridge/check-task.sh BZ2_compressBlock"]

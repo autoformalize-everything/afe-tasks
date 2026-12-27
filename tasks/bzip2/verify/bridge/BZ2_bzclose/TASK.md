@@ -14,11 +14,33 @@ Read `projects/bzip2/trial/CONTRACT.md` (sections 3 to 5 and 8) and `projects/bz
 From any handle the other functions leave, failed ones included: everything is freed, the file is closed once unless it is `stdin` or `stdout`, and
 nothing is read through the handle after it is freed. When the first `BZ2_bzWriteClose` fails, the second, with `abandon` 1, frees it.
 
-## If a callee's `Spec` is too weak
+## One assumption about the stack is allowed
 
-You may strengthen the `Spec` of `BZ2_bzWriteClose`, `BZ2_bzWriteClose64`, `BZ2_bzReadClose` in its own directory and keep its record true.
-Never weaken a conclusion or add a hypothesis there. This is an exception to the rule in `AGENTS.md`. For any other callee,
-report `spec_broken` with the exact goal that fails.
+`generateMTFValues` turns the address of its array `yy` into an integer (`compress.c:205`). The semantics calls that
+undefined when the array reaches 2^64 (`ptrtoint`, "address space exhausted"), and `alloca` does not refuse such an address. So with
+`StackRoom` alone the theorem is false: `reuse_fits_counterexample` in `fn/handle_compress/PlacementGap.lean` (on the draft branch of
+that task) is a memory where the default placement does it.
+
+The project therefore allows one premise here besides `StackRoom`, as `generateMTFValues` has (`Hyps.fits`, its record): **in the
+memories the call can reach, the placement puts an object of 256 bytes below 2^64.** It is an exception to "nothing else about the
+stack" in `AGENTS.md`. It is not a reason for a lower level, nor for changes in a review, if:
+
+- it speaks of the placement and of addresses only, never of what a function does or leaves;
+- a lemma derives it for the default placement when the live objects lie below 2^62 (`fits_reuse` in
+  `fn/handle_compress/Window.lean` is one);
+- `Spec` and the record state it, so that callers can carry it.
+
+`Setting.fits` there has this form. Where the call allocates live objects, state it for the memories with those objects too.
+
+## If another function's `Spec` is too weak
+
+You may strengthen the `Spec` of any function this one calls, directly or not, in its own directory, and the shared
+definitions there. This is an exception to the rule in `AGENTS.md`. Add conclusions or weaken hypotheses; never weaken a
+conclusion or add a hypothesis. Repair every proof that the change breaks, in whichever directory it is, and keep the records true.
+Do not report `spec_broken` for a gap that you can close this way.
+
+The task's check covers this function, every function whose directory differs from `origin/master`, and every function that
+imports one of those. It prints the list first.
 
 ## Progress
 
@@ -27,7 +49,7 @@ adds none reports `failure` and commits nothing.
 
 ## Done when
 
-- `projects/bzip2/bridge/check-task.sh` passes for `BZ2_bzWriteClose`, `BZ2_bzWriteClose64`, `BZ2_bzReadClose`, `BZ2_bzclose`.
+- The task's check passes (`projects/bzip2/bridge/check-task.sh` for each function it lists).
 - `projects/bzip2/bridge/results/BZ2_bzclose.toml` records the level proved, every precondition of the top theorem in words, `terminates = true`, and
   what stops the next level. L4 is not expected: the theorems about whole sequences of calls are in `proofs/Bzip2/Proofs/Stdio.lean`.
 - `fn/BZ2_bzclose/` has `Spec.lean`, `Stack.lean` and `Example.lean`, as `AGENTS.md` asks.
@@ -39,13 +61,9 @@ library's own callers cannot meet.
 
 This task may add and change only (`*` crosses directories), and never a `Lifted.lean`:
 
-- `projects/bzip2/bridge/fn/BZ2_bzclose/*`
-- `projects/bzip2/bridge/results/BZ2_bzclose.toml`
-- `projects/bzip2/bridge/fn/BZ2_bzWriteClose/*`
-- `projects/bzip2/bridge/results/BZ2_bzWriteClose.toml`
-- `projects/bzip2/bridge/fn/BZ2_bzWriteClose64/*`
-- `projects/bzip2/bridge/results/BZ2_bzWriteClose64.toml`
-- `projects/bzip2/bridge/fn/BZ2_bzReadClose/*`
-- `projects/bzip2/bridge/results/BZ2_bzReadClose.toml`
+- `projects/bzip2/bridge/fn/*`
+- `projects/bzip2/bridge/results/*`
 
-Everything else stays as it is. Report anything outside these files under followups.
+The work belongs in `fn/BZ2_bzclose/`. Touch another function's directory only to strengthen a contract as said above, or
+to repair a proof that such a change breaks. Everything else stays as it is: the C, the oracle, `proofs/`, the track's toolchain and
+shared library, its scripts. Report anything outside these files under followups.
