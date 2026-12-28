@@ -1,0 +1,33 @@
+{
+  "at": 1798470702.9673104,
+  "lock_tip": "cafdf9ecc973102730ae49f8dd689379204fd995",
+  "status": {
+    "author": "imlvts/corey-sol1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-28T15:11:14Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "487685fc12798694d6b3a171793e10a67640b1d4",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-link/malloc-nine/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "487685fc12798694d6b3a171793e10a67640b1d4",
+      "number": 317,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "fbd859e1fcac3835",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/317"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-link/malloc-nine",
+    "v": 1
+  },
+  "task": "bzip2/bridge-link/malloc-nine"
+}
