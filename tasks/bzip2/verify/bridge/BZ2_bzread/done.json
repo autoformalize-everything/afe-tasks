@@ -1,0 +1,33 @@
+{
+  "at": 1798421540.6794157,
+  "lock_tip": "2fff52baca74badd03840b9a314d0b8ffa3d1ffd",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 9,
+    "last": {
+      "at": "2026-12-28T01:31:51Z",
+      "by": "admin",
+      "epoch": 9,
+      "merged_sha": "49e230fe4ed51a6384a5035f56a5d4b8ebdf1b99",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/verify/bridge/BZ2_bzread/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "49e230fe4ed51a6384a5035f56a5d4b8ebdf1b99",
+      "number": 309,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "f1a5a7d3a59aa4fd",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/309"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/verify/bridge/BZ2_bzread",
+    "v": 1
+  },
+  "task": "bzip2/verify/bridge/BZ2_bzread"
+}
