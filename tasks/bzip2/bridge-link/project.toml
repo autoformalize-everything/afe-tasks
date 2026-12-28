@@ -1,0 +1,41 @@
+# The 64 function theorems of the bridge track become theorems about the linked library (the user's
+# decision, 2026-12-28), and the allocator assumption of the buffer compressor is shown to be met.
+repo = "autoformalize-everything/afe-oss"
+base = "master"
+image = "afe-bzip2-bridge:dev"
+prepare = ["sh", "projects/bzip2/tools/use-image-packages.sh"]
+max_failures = 4
+
+prompt = """
+This task joins the bridge track's function theorems into theorems about the linked libbz2, as part of
+the bzip2 trial. Read projects/bzip2/bridge/AGENTS.md ("Linking specifications" above all) and
+README.md ("Linking proofs"), then the task. projects/bzip2/upstream/, the oracle, the lifter, the
+semantics and every Lifted.lean are never changed.
+
+Partial work is welcome when it adds a proved theorem the next attempt can build on; say in the
+summary which are proved and which are missing. An attempt that adds no new theorem reports
+`failure` with the reason, and commits nothing: no commit that only rewords notes. If the task's
+statement, or the interface it is given, is wrong or cannot be proved, report `spec_broken` with the
+counterexample or the exact goal that fails.
+"""
+
+review_prompt = """
+This task joins the bridge track's function theorems into theorems about the linked libbz2. Run the
+task's check yourself. Judge:
+- a `linked_spec` is about `(Library.link base n).call "f"` in `Library.link base n`, for every n from
+  a stated bound on, with the function's own `Spec`, not a copy or a weaker one;
+- no hypothesis says what a libbz2 function does. Only `base` is constrained (external functions,
+  globals, stack, placement), and only in ways that a real C library can meet;
+- a changed `Spec` differs only as TASK.md allows, no record's level is lower than before, and its
+  `preconditions` say the new condition in words;
+- the axioms are propext, Classical.choice and Quot.sound at most.
+Hold the change to TASK.md and nothing more: an idea beyond it is a followup, not a reason for changes.
+"""
+
+[agent.work]
+model = "opus-5.6"
+effort = "high"
+
+[agent.review]
+model = "opus-5.6"
+effort = "high"
