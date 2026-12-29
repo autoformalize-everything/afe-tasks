@@ -1,0 +1,4 @@
+# Proofs: one decompression call with room enough reads every valid stream
+priority = 76
+paths = ["projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean", "projects/bzip2/proofs/Bzip2/Proofs/Stdio/*"]
+verify = ["sh", "-c", "grep -qE '^theorem one_call_decodes' projects/bzip2/proofs/Bzip2/Proofs/Stdio/OneCall.lean && projects/bzip2/tools/verify.sh"]
