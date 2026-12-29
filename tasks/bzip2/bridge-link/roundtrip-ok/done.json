@@ -1,0 +1,33 @@
+{
+  "at": 1798568283.7782826,
+  "lock_tip": "9f5bebb8a277655feed583437e22f05c42cad979",
+  "status": {
+    "author": "imlvts/corey-daybreak1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-29T18:17:34Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "9dd97eb8fb4794f7f7bb804db1026f3e5aa5746c",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/bridge-link/roundtrip-ok/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "9dd97eb8fb4794f7f7bb804db1026f3e5aa5746c",
+      "number": 324,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "1f31971a8b2cc57f",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/324"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/bridge-link/roundtrip-ok",
+    "v": 1
+  },
+  "task": "bzip2/bridge-link/roundtrip-ok"
+}
