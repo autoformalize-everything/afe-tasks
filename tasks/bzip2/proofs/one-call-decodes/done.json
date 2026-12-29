@@ -1,0 +1,33 @@
+{
+  "at": 1798566207.5501933,
+  "lock_tip": "b240e7be8aa9be2be07c578daa6547499b717e0b",
+  "status": {
+    "author": "imlvts/corey-astra1",
+    "epoch": 2,
+    "last": {
+      "at": "2026-12-29T17:42:59Z",
+      "by": "admin",
+      "epoch": 2,
+      "merged_sha": "11740d6d8b6daa2c43b0228384f377d129407215",
+      "outcome": "accepted"
+    },
+    "lease": null,
+    "need": "done",
+    "pr": {
+      "branch": "task/bzip2/proofs/one-call-decodes/e1",
+      "draft": false,
+      "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+      "gh_user": "imlvts",
+      "head_sha": "11740d6d8b6daa2c43b0228384f377d129407215",
+      "number": 323,
+      "repo": "autoformalize-everything/afe-oss",
+      "spec": "2777ac2fca7c11b4",
+      "url": "https://github.com/autoformalize-everything/afe-oss/pull/323"
+    },
+    "rounds": 0,
+    "strikes": 0,
+    "task": "bzip2/proofs/one-call-decodes",
+    "v": 1
+  },
+  "task": "bzip2/proofs/one-call-decodes"
+}
